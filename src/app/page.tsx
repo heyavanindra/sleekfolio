@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <main
       id="main-content"
-      className="animate-blur-in relative z-10 overflow-x-hidden"
+      className="animate-blur-in relative z-10 overflow-x-clip"
     >
       <SiteNav />
       <Container>
