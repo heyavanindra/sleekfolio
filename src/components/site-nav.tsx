@@ -62,23 +62,9 @@ export function SiteNav() {
             initial={false}
             animate={{
               maxWidth: isScrolled && !shouldReduceMotion ? "35rem" : "42rem",
-              paddingLeft: isScrolled ? "18px" : "0px",
-              paddingRight: isScrolled ? "8px" : "0px",
-              borderRadius: isScrolled ? "24px" : "12px",
-              backgroundColor: isScrolled
-                ? "rgba(20, 19, 18, 0.78)"
-                : "rgba(20, 19, 18, 0)",
-              borderColor: isScrolled
-                ? "rgba(255, 255, 255, 0.09)"
-                : "rgba(255, 255, 255, 0)",
-              boxShadow: isScrolled
-                ? "0 12px 32px -8px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)"
-                : "0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 0, 0, 0), inset 0 1px 0 0 rgba(255, 255, 255, 0)",
             }}
             transition={navTransition}
-            className={`pointer-events-auto mx-auto flex h-12 w-full items-center justify-between border border-solid ${
-              isScrolled ? "backdrop-blur-md backdrop-saturate-150" : ""
-            }`}
+            className="pointer-events-auto mx-auto flex h-12 w-full items-center justify-between rounded-full border border-white/[0.09] bg-[#141312]/80 pr-2 pl-[18px] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65),0_4px_12px_-2px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] backdrop-blur-md backdrop-saturate-150"
             onMouseLeave={() => setHoveredIndex(null)}
           >
             <Link
