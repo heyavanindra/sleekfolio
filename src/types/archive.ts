@@ -3,7 +3,10 @@ export type ArchiveEntryType =
   | "RFC"
   | "ARTICLE"
   | "BOOK"
-  | "DOCUMENT";
+  | "DOCUMENT"
+  | "VIDEO";
+
+export type ArchiveCategory = "engineering" | "design";
 
 export interface ArchiveEntry {
   /**
@@ -17,6 +20,11 @@ export interface ArchiveEntry {
    * Category of the remnant document.
    */
   type: ArchiveEntryType;
+
+  /**
+   * Primary discipline for tab filtering ("engineering" | "design").
+   */
+  category?: ArchiveCategory;
 
   /**
    * Title of the document or paper.
@@ -52,6 +60,11 @@ export interface ArchiveEntry {
    * Canonical URL of the original source.
    */
   sourceUrl: string;
+
+  /**
+   * Optional cover image path for the archive card.
+   */
+  image?: string;
 
   /**
    * Optional path to an archived local copy (e.g. "/documents/paper.pdf").

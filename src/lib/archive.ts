@@ -88,6 +88,7 @@ export function getAvailableTypes(entries: ArchiveEntry[]): ArchiveEntryType[] {
     "ARTICLE",
     "BOOK",
     "DOCUMENT",
+    "VIDEO",
   ];
   return order.filter((type) => seen.has(type));
 }

@@ -1,16 +1,14 @@
+import { Calendar03Icon, Undo03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "next-view-transitions";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Calendar03Icon,
-  Undo03Icon,
-} from "@hugeicons/core-free-icons";
 import Container from "@/component/container";
 import { BlogContent } from "@/components/blog/blog-content";
 import { BlogShareButton } from "@/components/blog/blog-share-button";
 import { SiteNav } from "@/components/site-nav";
+import { TextReveal } from "@/components/text-reveal";
 import { blogPostConfig } from "@/config";
 import {
   formatEditorialDate,
@@ -101,36 +99,38 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           )}
 
           {/* Post Header */}
-          <header className="mt-8 sm:mt-10">
-            {/* Title: Big Editorial Serif */}
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-medium leading-[1.18] tracking-tight text-foreground text-pretty">
+          <TextReveal as="header" className="mt-8 sm:mt-10">
+            {/* Title */}
+            <h1 className="t-stagger-line t-stagger-line--1 font-sans text-3xl sm:text-4xl md:text-[44px] font-medium leading-[1.18] tracking-tight text-foreground text-pretty">
               {post.frontmatter.title}
             </h1>
 
             {/* Subtitle / Description */}
-            <p className="mt-3.5 sm:mt-4 text-base sm:text-lg text-secondary leading-relaxed max-w-2xl text-pretty font-sans">
+            <p className="t-stagger-line t-stagger-line--2 mt-3.5 sm:mt-4 text-base sm:text-lg text-secondary leading-relaxed max-w-2xl text-pretty font-sans">
               {post.frontmatter.description}
             </p>
 
             {/* Metadata & Actions Bar */}
-            <div className="mt-6 flex items-center justify-between gap-4 border-b border-border/60 pb-6">
-              <div className="flex items-center gap-2 font-mono text-xs sm:text-[13px] text-secondary">
-                <HugeiconsIcon
-                  icon={Calendar03Icon}
-                  size={15}
-                  strokeWidth={1.8}
-                  className="text-secondary/70 shrink-0"
-                />
-                <time dateTime={post.frontmatter.date}>
-                  {formatEditorialDate(post.frontmatter.date)}
-                </time>
-                <span className="opacity-40">·</span>
-                <span>{post.frontmatter.readingTime}</span>
-              </div>
+            <div className="t-stagger-line t-stagger-line--3">
+              <div className="mt-6 flex items-center justify-between gap-4 border-b border-border/60 pb-6">
+                <div className="flex items-center gap-2 font-mono text-xs sm:text-[13px] text-secondary">
+                  <HugeiconsIcon
+                    icon={Calendar03Icon}
+                    size={15}
+                    strokeWidth={1.8}
+                    className="text-secondary/70 shrink-0"
+                  />
+                  <time dateTime={post.frontmatter.date}>
+                    {formatEditorialDate(post.frontmatter.date)}
+                  </time>
+                  <span className="opacity-40">·</span>
+                  <span>{post.frontmatter.readingTime}</span>
+                </div>
 
-              <BlogShareButton title={post.frontmatter.title} />
+                <BlogShareButton title={post.frontmatter.title} />
+              </div>
             </div>
-          </header>
+          </TextReveal>
 
           {/* Article Body */}
           <BlogContent content={post.content} />

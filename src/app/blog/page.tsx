@@ -1,10 +1,11 @@
+import { Undo03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Undo03Icon } from "@hugeicons/core-free-icons";
 import Container from "@/component/container";
 import { BlogPreviewList } from "@/components/blog/blog-preview-list";
 import { SiteNav } from "@/components/site-nav";
+import { TextReveal } from "@/components/text-reveal";
 import { blogPageConfig } from "@/config";
 import { getPublishedBlogPosts } from "@/lib/blog";
 
@@ -35,14 +36,14 @@ export default function BlogPage() {
           </div>
 
           {/* Page Heading */}
-          <header className="mb-10 sm:mb-12">
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-foreground text-pretty">
+          <TextReveal as="header" className="mb-10 sm:mb-12">
+            <h1 className="t-stagger-line t-stagger-line--1 font-sans text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-foreground text-pretty">
               {blogPageConfig.heading}
             </h1>
-            <p className="mt-3.5 text-base sm:text-lg text-secondary leading-relaxed max-w-xl text-pretty font-sans">
+            <p className="t-stagger-line t-stagger-line--2 mt-3.5 text-base sm:text-lg text-secondary leading-relaxed max-w-xl text-pretty font-sans">
               {blogPageConfig.description}
             </p>
-          </header>
+          </TextReveal>
 
           {/* Posts List matching '/' route's blog section */}
           <div className="mt-8">

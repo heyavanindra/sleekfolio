@@ -1,7 +1,11 @@
+import { Undo03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Link } from "next-view-transitions";
+import Container from "@/component/container";
 import { ArchiveRegister } from "@/components/archive/archive-register";
 import { SiteNav } from "@/components/site-nav";
+import { TextReveal } from "@/components/text-reveal";
 import { getArchiveEntries } from "@/lib/archive";
 
 export const metadata: Metadata = {
@@ -20,41 +24,49 @@ export default function ArchivePage() {
   const isEmpty = entries.length === 0;
 
   return (
-    <main
-      id="main-content"
-      className="relative z-10 min-h-screen flex flex-col"
-    >
+    <main id="main-content" className="relative z-10 min-h-screen">
       <SiteNav />
-      <div className="relative mx-auto w-full max-w-2xl px-5 sm:px-6 lg:px-0 flex-1 flex flex-col">
-        <div className="flex-1 flex flex-col pt-14 pb-16 md:pt-16 sm:pb-20">
-          {/* 1. Page Header: Title and Tagline */}
-          <header>
-            <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+      <Container>
+        <section className="pt-10 pb-28 sm:pt-14 sm:pb-36">
+          {/* Back to Home Link */}
+          <div className="mb-8">
+            <Link
+              href="/"
+              className="group inline-flex items-center gap-2 text-xs font-medium text-secondary transition-colors hover:text-foreground sm:text-sm"
+            >
+              <HugeiconsIcon
+                icon={Undo03Icon}
+                size={15}
+                strokeWidth={1.8}
+                className="transition-transform group-hover:-translate-x-0.5"
+              />
+              <span>Back</span>
+            </Link>
+          </div>
+
+          {/* Page Heading */}
+          <TextReveal as="header" className="mb-10 sm:mb-12">
+            <h1 className="t-stagger-line t-stagger-line--1 font-sans text-3xl font-medium tracking-tight text-foreground text-pretty sm:text-4xl md:text-5xl">
               Repository of Curiosities
             </h1>
-            <p className="mt-2 text-base text-secondary font-sans">
+            <p className="t-stagger-line t-stagger-line--2 mt-3.5 max-w-xl font-sans text-base leading-relaxed text-secondary text-pretty sm:text-lg">
               A curated collection of papers, RFCs, books, and essays worth
               returning to.
             </p>
-          </header>
+          </TextReveal>
 
-          {/* Gap between header and list: ~72px */}
-          <div className="mt-[72px]">
+          {/* Entries Grid */}
+          <div className="mt-8">
             {isEmpty ? (
-              <div className="py-12 border-t border-border">
-                <p className="font-mono text-sm text-secondary">
-                  The first entry is being chosen.
-                </p>
-              </div>
+              <p className="py-4 text-[15px] text-secondary">
+                The first entry is being chosen.
+              </p>
             ) : (
-              <Suspense fallback={null}>
-                <ArchiveRegister entries={entries} />
-              </Suspense>
+              <ArchiveRegister entries={entries} />
             )}
           </div>
-
-        </div>
-      </div>
+        </section>
+      </Container>
     </main>
   );
 }

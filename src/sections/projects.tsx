@@ -11,7 +11,7 @@ export default function Projects() {
         <div className="h-px flex-1 bg-border" />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {projectsConfig.items.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}

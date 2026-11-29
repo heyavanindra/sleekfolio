@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Container from "@/component/container";
 import { PhotoGallery } from "@/components/photography/photo-gallery";
 import { SiteNav } from "@/components/site-nav";
+import { TextReveal } from "@/components/text-reveal";
 import { allPhotographs, photoSpreads } from "@/data/photography/photos";
 
 export const metadata: Metadata = {
@@ -22,14 +23,14 @@ export default function PhotographyPage() {
 
       {/* 1. Masthead: anchored to standard narrow reading column (~672px) */}
       <Container>
-        <header className="pt-14 pb-16 md:pt-16 sm:pb-20">
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+        <TextReveal as="header" className="pt-14 pb-16 md:pt-16 sm:pb-20">
+          <h1 className="t-stagger-line t-stagger-line--1 font-sans text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
             Photographs.
           </h1>
-          <p className="mt-2 text-base text-secondary font-sans text-pretty">
+          <p className="t-stagger-line t-stagger-line--2 mt-2 text-base text-secondary font-sans text-pretty">
             A collection of places, details and quiet intervals.
           </p>
-        </header>
+        </TextReveal>
       </Container>
 
       {/* 2. Expanded Editorial Photobook Canvas (~880px / max-w-4xl) */}
