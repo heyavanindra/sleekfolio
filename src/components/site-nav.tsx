@@ -35,10 +35,23 @@ const MENU_EXIT_MS = 220;
 const SCROLL_ENTER_PX = 24;
 const SCROLL_EXIT_PX = 12;
 
+type ActiveHash = "" | "#work" | "#contact";
+
+function isModifiedPrimaryClick(event: MouseEvent<HTMLAnchorElement>) {
+  return (
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    event.button !== 0
+  );
+}
+
 export function SiteNav() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState<ActiveHash>("");
   const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const router = useTransitionRouter();
@@ -46,6 +59,7 @@ export function SiteNav() {
   const navRef = useRef<HTMLElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const navTimerRef = useRef<number | null>(null);
+  const scrollLockUntilRef = useRef<number>(0);
 
   const clearNavTimer = useCallback(() => {
     if (navTimerRef.current !== null) {
@@ -63,15 +77,89 @@ export function SiteNav() {
     setIsMenuOpen((prev) => !prev);
   }, [clearNavTimer]);
 
+  const computeHashFromScroll = useCallback(
+    (currentScrollY: number): ActiveHash => {
+      if (pathname !== "/") return "";
+
+      const contactEl = document.getElementById("contact");
+      const workEl = document.getElementById("work");
+
+      if (
+        window.innerHeight + currentScrollY >=
+          document.documentElement.scrollHeight - 40 ||
+        (contactEl &&
+          contactEl.getBoundingClientRect().top <= window.innerHeight * 0.45)
+      ) {
+        return "#contact";
+      }
+
+      if (workEl && workEl.getBoundingClientRect().top <= 160) {
+        return "#work";
+      }
+
+      return "";
+    },
+    [pathname],
+  );
+
+  const isItemActive = useCallback(
+    (href: string) => {
+      if (href === "/blog") {
+        return pathname === "/blog" || pathname.startsWith("/blog/");
+      }
+      if (href.startsWith("/#")) {
+        return pathname === "/" && activeHash === href.slice(1);
+      }
+      return pathname === href;
+    },
+    [activeHash, pathname],
+  );
+
+  const scrollToSamePageTarget = useCallback(
+    (href: string) => {
+      if (href.startsWith("/#")) {
+        const target = document.getElementById(href.slice(2));
+        if (!target) return false;
+        scrollLockUntilRef.current = performance.now() + 650;
+        setActiveHash(href.slice(1) as ActiveHash);
+        target.scrollIntoView({
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
+        window.history.replaceState(null, "", href);
+        return true;
+      }
+
+      if (href === "/") {
+        scrollLockUntilRef.current = performance.now() + 650;
+        setActiveHash("");
+        window.scrollTo({
+          top: 0,
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
+        window.history.replaceState(null, "", "/");
+        return true;
+      }
+
+      return false;
+    },
+    [shouldReduceMotion],
+  );
+
+  const handleDesktopLinkClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+      if (isModifiedPrimaryClick(event)) return;
+      if (pathname === "/" && href.startsWith("/#")) {
+        if (scrollToSamePageTarget(href)) {
+          event.preventDefault();
+        }
+      }
+    },
+    [pathname, scrollToSamePageTarget],
+  );
+
   const handleMobileLinkClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.button !== 0
-      ) {
+      if (isModifiedPrimaryClick(event)) {
         return;
       }
 
@@ -79,22 +167,7 @@ export function SiteNav() {
       clearNavTimer();
       setIsMenuOpen(false);
 
-      if (href.startsWith("/#") && pathname === "/") {
-        const target = document.getElementById(href.slice(2));
-        if (target) {
-          target.scrollIntoView({
-            behavior: shouldReduceMotion ? "auto" : "smooth",
-          });
-          window.history.replaceState(null, "", href);
-          return;
-        }
-      }
-
-      if (href === "/" && pathname === "/") {
-        window.scrollTo({
-          top: 0,
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-        });
+      if (pathname === "/" && scrollToSamePageTarget(href)) {
         return;
       }
 
@@ -108,7 +181,13 @@ export function SiteNav() {
         router.push(href);
       }, MENU_EXIT_MS);
     },
-    [clearNavTimer, pathname, router, shouldReduceMotion],
+    [
+      clearNavTimer,
+      pathname,
+      router,
+      scrollToSamePageTarget,
+      shouldReduceMotion,
+    ],
   );
 
   useEffect(() => {
@@ -119,12 +198,48 @@ export function SiteNav() {
     setIsScrolled(scrollY.get() > SCROLL_ENTER_PX);
   }, [scrollY]);
 
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveHash("");
+      return;
+    }
+
+    const syncHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#work" || hash === "#contact") {
+        setActiveHash(hash);
+      } else {
+        setActiveHash(computeHashFromScroll(scrollY.get()));
+      }
+    };
+
+    syncHash();
+
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash === "#work" || hash === "#contact" || hash === "") {
+        setActiveHash(hash);
+      } else {
+        setActiveHash(computeHashFromScroll(scrollY.get()));
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, [computeHashFromScroll, pathname, scrollY]);
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled((prev) => {
       if (!prev && latest > SCROLL_ENTER_PX) return true;
       if (prev && latest < SCROLL_EXIT_PX) return false;
       return prev;
     });
+
+    if (pathname === "/" && performance.now() >= scrollLockUntilRef.current) {
+      setActiveHash(computeHashFromScroll(latest));
+    }
   });
 
   useEffect(() => {
@@ -188,6 +303,9 @@ export function SiteNav() {
               onClick={(event) => {
                 if (isMenuOpen) {
                   handleMobileLinkClick(event, "/");
+                } else if (pathname === "/" && !isModifiedPrimaryClick(event)) {
+                  event.preventDefault();
+                  scrollToSamePageTarget("/");
                 }
               }}
             >
@@ -197,26 +315,56 @@ export function SiteNav() {
             {/* Desktop navigation links */}
             <div className="site-nav-items relative hidden items-center gap-1 sm:flex sm:gap-1.5">
               {navItems.map((item, index) => {
+                const isActive = isItemActive(item.href);
                 const isHovered = hoveredIndex === index;
+                const ariaCurrent = isActive
+                  ? item.href.startsWith("/#")
+                    ? "location"
+                    : "page"
+                  : undefined;
 
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={ariaCurrent}
+                    onClick={(event) =>
+                      handleDesktopLinkClick(event, item.href)
+                    }
                     onMouseEnter={() => setHoveredIndex(index)}
                     onFocus={() => setHoveredIndex(index)}
                     onBlur={() => setHoveredIndex(null)}
-                    className="relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium text-secondary outline-none transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px]"
+                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${
+                      isActive
+                        ? "text-foreground"
+                        : "text-secondary hover:text-foreground"
+                    }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId={
+                          shouldReduceMotion
+                            ? undefined
+                            : "site-nav-active-pill"
+                        }
+                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.11] ring-1 ring-inset ring-white/[0.08]"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0.12 }
+                            : { type: "spring", duration: 0.28, bounce: 0 }
+                        }
+                        aria-hidden="true"
+                      />
+                    )}
                     <AnimatePresence>
-                      {isHovered && (
+                      {isHovered && !isActive && (
                         <motion.span
                           layoutId={
                             shouldReduceMotion
                               ? undefined
                               : "site-nav-hover-pill"
                           }
-                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
+                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
@@ -303,35 +451,55 @@ export function SiteNav() {
                   className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl border border-white/[0.09] bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.07)] sm:hidden"
                 >
                   <div className="flex flex-col gap-0.5">
-                    {navItems.map((item, index) => (
-                      <motion.div
-                        key={item.href}
-                        initial={
-                          shouldReduceMotion ? false : { opacity: 0, y: -4 }
-                        }
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          transition: shouldReduceMotion
-                            ? { duration: 0 }
-                            : {
-                                duration: 0.2,
-                                delay: 0.03 + index * 0.03,
-                                ease: NAV_EASE,
-                              },
-                        }}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={(event) =>
-                            handleMobileLinkClick(event, item.href)
+                    {navItems.map((item, index) => {
+                      const isActive = isItemActive(item.href);
+                      const ariaCurrent = isActive
+                        ? item.href.startsWith("/#")
+                          ? "location"
+                          : "page"
+                        : undefined;
+
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={
+                            shouldReduceMotion ? false : { opacity: 0, y: -4 }
                           }
-                          className="flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium text-secondary select-none outline-none transition-[background-color,color,transform] duration-150 hover:bg-white/[0.07] hover:text-foreground active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent"
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: shouldReduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: 0.2,
+                                  delay: 0.03 + index * 0.03,
+                                  ease: NAV_EASE,
+                                },
+                          }}
                         >
-                          {item.label}
-                        </Link>
-                      </motion.div>
-                    ))}
+                          <Link
+                            href={item.href}
+                            aria-current={ariaCurrent}
+                            onClick={(event) =>
+                              handleMobileLinkClick(event, item.href)
+                            }
+                            className={`flex h-11 touch-manipulation items-center justify-between rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${
+                              isActive
+                                ? "bg-white/[0.08] text-foreground"
+                                : "text-secondary hover:bg-white/[0.07] hover:text-foreground"
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            {isActive && (
+                              <span
+                                className="size-1.5 rounded-full bg-foreground/80"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 </motion.div>
               )}
