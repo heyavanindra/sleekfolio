@@ -24,6 +24,10 @@ const navItems = [
     href: "/blog",
   },
   {
+    label: "Archive",
+    href: "/archive",
+  },
+  {
     label: "Contact",
     href: "/#contact",
   },
@@ -104,13 +108,13 @@ export function SiteNav() {
 
   const isItemActive = useCallback(
     (href: string) => {
-      if (href === "/blog") {
-        return pathname === "/blog" || pathname.startsWith("/blog/");
-      }
       if (href.startsWith("/#")) {
         return pathname === "/" && activeHash === href.slice(1);
       }
-      return pathname === href;
+      if (href === "/") {
+        return pathname === "/";
+      }
+      return pathname === href || pathname.startsWith(`${href}/`);
     },
     [activeHash, pathname],
   );

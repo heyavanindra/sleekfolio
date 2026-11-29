@@ -7,11 +7,11 @@ import { getArchiveEntries } from "@/lib/archive";
 export const metadata: Metadata = {
   title: "Repository of Curiosities — Avanindra Tiwari",
   description:
-    "An eclectic hoard of papers, tools, gems, and rabbit holes worth keeping.",
+    "A curated collection of papers, RFCs, books, and essays worth returning to.",
   openGraph: {
     title: "Repository of Curiosities — Avanindra Tiwari",
     description:
-      "An eclectic hoard of papers, tools, gems, and rabbit holes worth keeping.",
+      "A curated collection of papers, RFCs, books, and essays worth returning to.",
   },
 };
 
@@ -33,7 +33,8 @@ export default function ArchivePage() {
               Repository of Curiosities
             </h1>
             <p className="mt-2 text-base text-secondary font-sans">
-              An eclectic hoard of papers, tools, gems, and rabbit holes worth keeping.
+              A curated collection of papers, RFCs, books, and essays worth
+              returning to.
             </p>
           </header>
 
