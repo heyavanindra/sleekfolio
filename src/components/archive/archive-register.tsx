@@ -2,10 +2,11 @@
 
 import { LinkSquare02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import type { KeyboardEvent, SVGProps } from "react";
+import type { SVGProps } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type DepthTabItem, DepthTabs } from "@/components/crafts/depth-tabs";
 import { SoundFeedback } from "@/components/sound-feedback";
 import type { ArchiveEntry } from "@/types/archive";
 
@@ -77,10 +78,8 @@ function formatSourceDomain(url: string): string {
 
 export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
   const [activeTab, setActiveTab] = useState<ArchiveTabId>("all");
-  const [hoveredTab, setHoveredTab] = useState<ArchiveTabId | null>(null);
   const [panelMinHeight, setPanelMinHeight] = useState<number>(0);
   const shouldReduceMotion = useReducedMotion();
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -102,7 +101,7 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
     };
   }, []);
 
-  const tabCounts = useMemo(() => {
+  const tabsWithCounts = useMemo<DepthTabItem<ArchiveTabId>[]>(() => {
     const counts: Record<ArchiveTabId, number> = {
       all: entries.length,
       engineering: 0,
@@ -114,7 +113,10 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
       if (entry.category === "design") counts.design += 1;
       if (entry.type === "VIDEO") counts.videos += 1;
     }
-    return counts;
+    return ARCHIVE_TABS.map((tab) => ({
+      ...tab,
+      count: counts[tab.id],
+    }));
   }, [entries]);
 
   const filteredEntries = useMemo(
@@ -130,111 +132,21 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
     setActiveTab(tab);
   }, []);
 
-  const handleTabKeyDown = useCallback(
-    (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-      let nextIndex: number | null = null;
-      if (event.key === "ArrowRight") {
-        nextIndex = (index + 1) % ARCHIVE_TABS.length;
-      } else if (event.key === "ArrowLeft") {
-        nextIndex = (index - 1 + ARCHIVE_TABS.length) % ARCHIVE_TABS.length;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = ARCHIVE_TABS.length - 1;
-      }
-
-      if (nextIndex === null) return;
-      event.preventDefault();
-      const nextTab = ARCHIVE_TABS[nextIndex];
-      selectTab(nextTab.id);
-      tabRefs.current[nextIndex]?.focus();
-    },
-    [selectTab],
-  );
-
   const activeTabLabel =
     ARCHIVE_TABS.find((t) => t.id === activeTab)?.label ?? "All";
 
   return (
     <div>
-      {/* Segmented sliding tab bar */}
-      <div
-        role="tablist"
-        aria-label="Filter archive entries"
-        onMouseLeave={() => setHoveredTab(null)}
-        className="mb-7 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/[0.07] bg-[#0a0909] p-[3px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(0,0,0,0.9),0_1px_0_0_rgba(255,255,255,0.05)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {ARCHIVE_TABS.map((tab, index) => {
-          const isActive = activeTab === tab.id;
-          const isHovered = hoveredTab === tab.id;
-          const count = tabCounts[tab.id];
-
-          return (
-            <button
-              key={tab.id}
-              ref={(el) => {
-                tabRefs.current[index] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`archive-tab-${tab.id}`}
-              aria-selected={isActive}
-              aria-controls="archive-tabpanel"
-              tabIndex={isActive ? 0 : -1}
-              onClick={() => selectTab(tab.id)}
-              onKeyDown={(event) => handleTabKeyDown(event, index)}
-              onMouseEnter={() => setHoveredTab(tab.id)}
-              className={`relative isolate inline-flex h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium tracking-[-0.01em] select-none outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent ${
-                isActive
-                  ? "text-[#f3f2f0]"
-                  : "text-[#8c8b89] hover:text-[#d4d3d0]"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId={shouldReduceMotion ? undefined : "archive-tab-pill"}
-                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-[#2b2a28] to-[#1d1c1b] shadow-[0_2px_6px_rgba(0,0,0,0.65),0_1px_2px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_0_0_rgba(255,255,255,0.16),inset_0_-1px_0_0_rgba(0,0,0,0.35)]"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.12 }
-                      : { type: "spring", duration: 0.28, bounce: 0 }
-                  }
-                  aria-hidden="true"
-                />
-              )}
-              <AnimatePresence>
-                {isHovered && !isActive && (
-                  <motion.span
-                    layoutId={
-                      shouldReduceMotion ? undefined : "archive-tab-hover-pill"
-                    }
-                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.04]"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{
-                      type: "spring",
-                      duration: 0.2,
-                      bounce: 0,
-                    }}
-                    aria-hidden="true"
-                  />
-                )}
-              </AnimatePresence>
-              <span className="relative z-10">{tab.label}</span>
-              {count > 0 && (
-                <span
-                  className={`relative z-10 font-mono text-[11px] tabular-nums ${
-                    isActive ? "text-white/55" : "text-white/35"
-                  }`}
-                >
-                  {count}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+      <DepthTabs
+        tabs={tabsWithCounts}
+        value={activeTab}
+        onValueChange={selectTab}
+        ariaLabel="Filter archive entries"
+        layoutIdPrefix="archive-tabs"
+        controlsId="archive-tabpanel"
+        idPrefix="archive-tab"
+        className="mb-7"
+      />
 
       {/* Tabpanel content */}
       <div

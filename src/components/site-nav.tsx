@@ -28,6 +28,10 @@ const navItems = [
     href: "/archive",
   },
   {
+    label: "Crafts",
+    href: "/crafts",
+  },
+  {
     label: "Contact",
     href: "/contact",
   },
@@ -90,7 +94,7 @@ export function SiteNav() {
 
       if (
         window.innerHeight + currentScrollY >=
-        document.documentElement.scrollHeight - 40 ||
+          document.documentElement.scrollHeight - 40 ||
         (contactEl &&
           contactEl.getBoundingClientRect().top <= window.innerHeight * 0.45)
       ) {
@@ -338,10 +342,11 @@ export function SiteNav() {
                     onMouseEnter={() => setHoveredIndex(index)}
                     onFocus={() => setHoveredIndex(index)}
                     onBlur={() => setHoveredIndex(null)}
-                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${isActive
-                      ? "text-foreground"
-                      : "text-secondary hover:text-foreground"
-                      }`}
+                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${
+                      isActive
+                        ? "text-foreground"
+                        : "text-secondary hover:text-foreground"
+                    }`}
                   >
                     {isActive && (
                       <motion.span
@@ -429,27 +434,27 @@ export function SiteNav() {
                     transition: shouldReduceMotion
                       ? { duration: 0.12, ease: "easeOut" }
                       : {
-                        duration: 0.24,
-                        ease: NAV_EASE,
-                        opacity: { duration: 0.18, ease: OPACITY_EASE },
-                      },
+                          duration: 0.24,
+                          ease: NAV_EASE,
+                          opacity: { duration: 0.18, ease: OPACITY_EASE },
+                        },
                   }}
                   exit={
                     shouldReduceMotion
                       ? {
-                        opacity: 0,
-                        transition: { duration: 0.12, ease: "easeOut" },
-                      }
+                          opacity: 0,
+                          transition: { duration: 0.12, ease: "easeOut" },
+                        }
                       : {
-                        opacity: 0,
-                        scale: 0.95,
-                        y: -6,
-                        transition: {
-                          duration: MENU_EXIT_MS / 1000,
-                          ease: NAV_EASE,
-                          opacity: { duration: 0.2, ease: OPACITY_EASE },
-                        },
-                      }
+                          opacity: 0,
+                          scale: 0.95,
+                          y: -6,
+                          transition: {
+                            duration: MENU_EXIT_MS / 1000,
+                            ease: NAV_EASE,
+                            opacity: { duration: 0.2, ease: OPACITY_EASE },
+                          },
+                        }
                   }
                   className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl border border-white/[0.09] bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.07)] sm:hidden"
                 >
@@ -474,10 +479,10 @@ export function SiteNav() {
                             transition: shouldReduceMotion
                               ? { duration: 0 }
                               : {
-                                duration: 0.2,
-                                delay: 0.03 + index * 0.03,
-                                ease: NAV_EASE,
-                              },
+                                  duration: 0.2,
+                                  delay: 0.03 + index * 0.03,
+                                  ease: NAV_EASE,
+                                },
                           }}
                         >
                           <Link
@@ -486,10 +491,11 @@ export function SiteNav() {
                             onClick={(event) =>
                               handleMobileLinkClick(event, item.href)
                             }
-                            className={`flex h-11 touch-manipulation items-center justify-between rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${isActive
-                              ? "bg-white/[0.08] text-foreground"
-                              : "text-secondary hover:bg-white/[0.07] hover:text-foreground"
-                              }`}
+                            className={`flex h-11 touch-manipulation items-center justify-between rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${
+                              isActive
+                                ? "bg-white/[0.08] text-foreground"
+                                : "text-secondary hover:bg-white/[0.07] hover:text-foreground"
+                            }`}
                           >
                             <span>{item.label}</span>
                             {isActive && (

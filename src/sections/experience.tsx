@@ -1,12 +1,11 @@
 "use client";
 
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  UnfoldLessIcon,
-  UnfoldMoreIcon,
-} from "@hugeicons/core-free-icons";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronsUpDownIcon,
+  type ChevronsUpDownIconHandle,
+} from "@/components/chevrons-up-down-icon";
 import { CompanyLogos } from "@/components/company-logos";
 import { ProjectTechAvatarGroup } from "@/components/project-tech-avatar-group";
 import { experienceConfig } from "@/config";
@@ -119,23 +118,11 @@ export default function Experience() {
 
                   <span
                     className={cn(
-                      "text-muted-foreground transition-colors group-hover:text-foreground",
+                      "text-secondary transition-colors group-hover:text-foreground",
                       isRoleHovered && "text-foreground",
                     )}
                   >
-                    {isOpen ? (
-                      <HugeiconsIcon
-                        icon={UnfoldLessIcon}
-                        size={15}
-                        strokeWidth={1.8}
-                      />
-                    ) : (
-                      <HugeiconsIcon
-                        icon={UnfoldMoreIcon}
-                        size={15}
-                        strokeWidth={1.8}
-                      />
-                    )}
+                    <ExperienceChevron open={isOpen} />
                   </span>
                 </button>
 
@@ -191,6 +178,25 @@ export default function Experience() {
         })}
       </div>
     </section>
+  );
+}
+
+function ExperienceChevron({ open }: { open: boolean }) {
+  const chevronsRef = useRef<ChevronsUpDownIconHandle>(null);
+
+  useEffect(() => {
+    const controls = chevronsRef.current;
+    if (!controls) return;
+
+    if (open) {
+      controls.startAnimation();
+    } else {
+      controls.stopAnimation();
+    }
+  }, [open]);
+
+  return (
+    <ChevronsUpDownIcon ref={chevronsRef} duration={0.2} className="size-4" />
   );
 }
 

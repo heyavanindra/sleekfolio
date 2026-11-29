@@ -3,7 +3,7 @@ const CORNERS = ["bl", "tr"] as const;
 export function TornPaperCorners() {
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden select-none"
       aria-hidden="true"
     >
       <svg width="0" height="0" aria-hidden="true" className="absolute">
