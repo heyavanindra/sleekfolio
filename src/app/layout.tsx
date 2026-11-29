@@ -6,6 +6,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { FloatingActionDock } from "@/components/floating-action-dock";
 import { GlobalClickSound } from "@/components/global-click-sound";
+import { TornPaperCorners } from "@/components/torn-paper-corners";
 
 export const metadata: Metadata = {
   title: "Avanindra Tiwari — Software Engineer",
@@ -66,6 +67,7 @@ export default function RootLayout({
           </a>
           <Analytics />
           <GlobalClickSound />
+          <TornPaperCorners />
           {children}
           <FloatingActionDock />
         </body>

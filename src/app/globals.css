@@ -41,6 +41,8 @@ html::-webkit-scrollbar {
   --stagger-stagger: 40ms;
   --stagger-blur: 3px;
   --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --torn-paper: #dfd5c1;
+  --torn-rim: #f2ece0;
   color-scheme: dark;
 }
 
@@ -840,5 +842,140 @@ body {
   .ledger-arrow {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* Torn Paper Corners */
+.torn-corner {
+  --torn-size: clamp(170px, 22vw, 310px);
+  --torn-filter: url(#torn-paper-a);
+  position: fixed;
+  width: var(--torn-size);
+  aspect-ratio: 340 / 230;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  animation: tornCornerSettleUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.torn-corner[data-pos="bl"] {
+  left: -10px;
+  bottom: -10px;
+}
+
+.torn-corner[data-pos="tr"] {
+  right: -10px;
+  top: calc(env(safe-area-inset-top, 0px) - 10px);
+  --torn-size: clamp(115px, 14vw, 195px);
+  --torn-filter: url(#torn-paper-b);
+  animation-name: tornCornerSettleDown;
+  animation-delay: 0.22s;
+}
+
+.torn-corner[data-pos="tl"] {
+  left: -10px;
+  top: -10px;
+}
+
+.torn-corner[data-pos="br"] {
+  right: -10px;
+  bottom: -10px;
+}
+
+.torn-corner-flip {
+  position: absolute;
+  inset: 0;
+}
+
+.torn-corner[data-pos="bl"] .torn-corner-flip {
+  transform: rotate(0deg);
+}
+
+.torn-corner[data-pos="tr"] .torn-corner-flip {
+  transform: rotate(180deg);
+}
+
+.torn-corner[data-pos="tl"] .torn-corner-flip {
+  transform: scaleY(-1);
+}
+
+.torn-corner[data-pos="br"] .torn-corner-flip {
+  transform: scaleX(-1);
+}
+
+@keyframes tornCornerSettleUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes tornCornerSettleDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.torn-corner-edge {
+  position: absolute;
+  inset: 0;
+  filter: var(--torn-filter);
+}
+
+.torn-corner-rim,
+.torn-corner-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.torn-corner-rim {
+  background: var(--torn-rim);
+  clip-path: polygon(0 19%, 100% 57%, 100% 100%, 0 100%);
+}
+
+.torn-corner-sheet {
+  background: var(--torn-paper);
+  clip-path: polygon(0 22.5%, 100% 60.5%, 100% 100%, 0 100%);
+}
+
+.torn-corner-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.torn-corner-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 85% 10%,
+    rgba(255, 255, 255, 0.35),
+    rgba(0, 0, 0, 0.07) 70%
+  );
+}
+
+@media (max-width: 640px) {
+  .torn-corner {
+    opacity: 0.85;
+  }
+
+  .torn-corner[data-pos="bl"] {
+    --torn-size: clamp(115px, 32vw, 165px);
+  }
+
+  .torn-corner[data-pos="tr"] {
+    --torn-size: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .torn-corner {
+    animation: none;
   }
 }
