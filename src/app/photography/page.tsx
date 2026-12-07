@@ -40,7 +40,7 @@ export default function PhotographyPage() {
 
       {/* 3. Colophon: anchored back to standard reading column */}
       <Container>
-        <footer className="mt-24 sm:mt-32 pb-28 sm:pb-32 pt-8 border-t border-border font-mono text-xs text-secondary">
+        <footer className="mt-24 sm:mt-32 pb-28 sm:pb-32 pt-8 border-t border-border text-xs text-secondary">
           <p>
             {allPhotographs.length} photographs · continuous register · 35mm &
             medium format

@@ -116,7 +116,7 @@ export function SoundToggle() {
       {toastMessage && (
         <span
           role="status"
-          className="pointer-events-none absolute top-full mt-2 right-0 z-50 whitespace-nowrap rounded-md border border-border bg-[#141416]/95 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono tracking-tight text-foreground shadow-lg animate-blur-in"
+          className="pointer-events-none absolute top-full mt-2 right-0 z-50 whitespace-nowrap rounded-md border border-border bg-[#141416]/95 backdrop-blur-md px-2.5 py-1 text-[11px] tracking-tight text-foreground shadow-lg animate-blur-in"
         >
           {toastMessage}
         </span>

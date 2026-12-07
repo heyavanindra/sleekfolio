@@ -16,7 +16,7 @@ const codeHighlightOptions = {
 
 export function BlogContent({ content }: BlogContentProps) {
   return (
-    <div className="mt-10 max-w-2xl space-y-7">
+    <div className="mt-10 max-w-2xl space-y-7 font-blog-body">
       <MDXRemote
         source={content}
         components={BlogComponents}

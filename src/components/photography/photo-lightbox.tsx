@@ -102,13 +102,13 @@ export function PhotoLightbox({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Bar: Close button & Monospace counter */}
+      {/* Top Bar: Close button & Counter */}
       <div className="flex h-16 w-full items-center justify-between px-6 sm:px-10">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close viewer (Escape)"
-          className="group flex min-h-[44px] items-center gap-2 font-mono text-xs text-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+          className="group flex min-h-[44px] items-center gap-2 text-xs text-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
         >
           <span
             aria-hidden="true"
@@ -119,7 +119,7 @@ export function PhotoLightbox({
           <span>Close</span>
         </button>
 
-        <span className="font-mono text-xs text-secondary/80 tabular-nums">
+        <span className="text-xs text-secondary/80 tabular-nums">
           {formattedIndex}
         </span>
       </div>

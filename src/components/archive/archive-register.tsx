@@ -169,7 +169,7 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
             }
             className="rounded-2xl border border-dashed border-white/[0.1] bg-[#141312]/60 px-6 py-12 text-center"
           >
-            <p className="font-mono text-[11px] tracking-wider text-secondary/75 uppercase">
+            <p className="text-[11px] tracking-wider text-secondary/75 uppercase">
               {activeTab}
             </p>
             <p className="mt-2 text-base font-medium text-foreground">
@@ -236,16 +236,16 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                             ) : (
                               <div className="relative flex size-full flex-col justify-between bg-gradient-to-br from-[#1b1a18] via-[#151413] to-[#11100f] p-3.5">
                                 <span
-                                  className="pointer-events-none absolute right-3 bottom-1 font-mono text-6xl font-medium tracking-tight text-white/[0.045] select-none"
+                                  className="pointer-events-none absolute right-3 bottom-1 text-6xl font-medium tracking-tight text-white/[0.045] select-none"
                                   aria-hidden="true"
                                 >
                                   {entry.number}
                                 </span>
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-mono text-[11px] tracking-wider text-secondary/80">
+                                  <span className="text-[11px] tracking-wider text-secondary/80">
                                     № {entry.number}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] tracking-wider text-secondary uppercase">
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[10px] tracking-wider text-secondary uppercase">
                                     {isVideo && (
                                       <PlayIcon
                                         className="size-2.5 text-foreground/80"
@@ -255,7 +255,7 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                                     {entry.type}
                                   </span>
                                 </div>
-                                <div className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary/90">
+                                <div className="inline-flex items-center gap-1.5 text-xs text-secondary/90">
                                   <HugeiconsIcon
                                     icon={LinkSquare02Icon}
                                     size={13}

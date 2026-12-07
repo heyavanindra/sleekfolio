@@ -127,7 +127,7 @@ export default function Experience() {
                 </button>
 
                 {/* Metadata: Employment type, Period, Duration */}
-                <div className="mt-1 flex items-center gap-2 text-xs font-mono text-muted-foreground sm:text-[13px]">
+                <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground sm:text-[13px]">
                   <span>{experience.employmentType || "Full-time"}</span>
                   <span className="text-border">|</span>
                   <span>{period}</span>

@@ -133,7 +133,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
       <div className="px-4 pt-4 pb-3.5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="font-mono text-[11px] tracking-wider text-secondary/75">
+            <span className="text-[11px] tracking-wider text-secondary/75">
               {craft.number}
             </span>
             <h2 className="text-lg/tight font-medium tracking-[-0.01em] text-foreground">
@@ -174,7 +174,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
             <div className="flex flex-col">
               {/* Install bar */}
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#121110] px-3.5 py-2">
-                <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-secondary">
+                <div className="flex min-w-0 items-center gap-2 text-xs text-secondary">
                   <span className="select-none text-white/30">$</span>
                   <code className="truncate text-foreground/90">
                     {craft.installCommand}
@@ -215,7 +215,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
                         type="button"
                         onClick={() => setActiveFileIndex(index)}
                         className={cn(
-                          "cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                          "cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent",
                           isFileActive
                             ? "bg-white/[0.08] text-foreground"
                             : "text-secondary hover:text-foreground",
@@ -233,7 +233,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
                   aria-label={
                     copiedCode ? "Component code copied" : "Copy component code"
                   }
-                  className="inline-flex h-7 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 font-mono text-[11px] font-medium text-secondary outline-none transition-[background-color,color,border-color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex h-7 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 text-[11px] font-medium text-secondary outline-none transition-[background-color,color,border-color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span
                     className="t-icon-swap size-3.5"
@@ -253,7 +253,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
               {/* Scrollable source code */}
               <pre
                 translate="no"
-                className="max-h-[400px] overflow-auto bg-[#0a0909] p-4 font-mono text-[12.5px] leading-6 text-[#d8d6d2]"
+                className="max-h-[400px] overflow-auto bg-[#0a0909] p-4 text-[12.5px] leading-6 text-[#d8d6d2]"
               >
                 <code>{currentFile?.code}</code>
               </pre>
@@ -268,7 +268,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
           {craft.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+              className="rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-secondary"
             >
               {tag}
             </span>
@@ -278,7 +278,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
         <button
           type="button"
           onClick={handleCopyCode}
-          className="inline-flex h-7 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 font-mono text-[11px] font-medium text-secondary outline-none transition-[background-color,color,border-color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex h-7 cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 text-[11px] font-medium text-secondary outline-none transition-[background-color,color,border-color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span
             className="t-icon-swap size-3.5"

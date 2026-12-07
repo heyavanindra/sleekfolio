@@ -1,6 +1,8 @@
 import { Calendar03Icon, Undo03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
+import { IBM_Plex_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "next-view-transitions";
@@ -15,6 +17,42 @@ import {
   getBlogPostBySlug,
   getPublishedBlogPosts,
 } from "@/lib/blog";
+
+const ibmPlexSerif = IBM_Plex_Serif({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-ibm-plex-serif",
+  display: "swap",
+});
+
+const writer = localFont({
+  src: [
+    {
+      path: "../../fonts/writer/Writer-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/writer/Writer-Italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../fonts/writer/Writer-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/writer/Writer-BoldItalic.ttf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-writer",
+  display: "swap",
+  adjustFontFallback: false,
+});
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -65,7 +103,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <main id="main-content" className="relative z-10 min-h-screen">
       <SiteNav />
       <Container>
-        <article className="pt-10 pb-28 sm:pt-14 sm:pb-36">
+        <article
+          className={`${ibmPlexSerif.variable} ${writer.variable} pt-10 pb-28 sm:pt-14 sm:pb-36`}
+        >
           {/* Back to Blog Navigation */}
           <div className="mb-6 sm:mb-8">
             <Link
@@ -101,7 +141,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Post Header */}
           <TextReveal as="header" className="mt-8 sm:mt-10">
             {/* Title */}
-            <h1 className="t-stagger-line t-stagger-line--1 font-sans text-3xl sm:text-4xl md:text-[44px] font-medium leading-[1.18] tracking-tight text-foreground text-pretty">
+            <h1 className="t-stagger-line t-stagger-line--1 font-blog-heading text-3xl sm:text-4xl md:text-[44px] font-medium leading-[1.18] tracking-tight text-foreground text-pretty">
               {post.frontmatter.title}
             </h1>
 
@@ -113,7 +153,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Metadata & Actions Bar */}
             <div className="t-stagger-line t-stagger-line--3">
               <div className="mt-6 flex items-center justify-between gap-4 border-b border-border/60 pb-6">
-                <div className="flex items-center gap-2 font-mono text-xs sm:text-[13px] text-secondary">
+                <div className="flex items-center gap-2 text-xs sm:text-[13px] text-secondary">
                   <HugeiconsIcon
                     icon={Calendar03Icon}
                     size={15}

@@ -85,7 +85,7 @@ export function BlogPreviewList({ posts }: BlogPreviewListProps) {
               <time
                 dateTime={post.frontmatter.date}
                 className={cn(
-                  "shrink-0 text-sm sm:text-[15px] font-normal tabular-nums font-mono text-secondary",
+                  "shrink-0 text-sm sm:text-[15px] font-normal tabular-nums text-secondary",
                   "transition-all duration-200 ease-out",
                   isHovered
                     ? "text-foreground opacity-100"

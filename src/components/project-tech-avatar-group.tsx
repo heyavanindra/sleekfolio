@@ -99,7 +99,7 @@ export function ProjectTechAvatarGroup({
               {isHovered ? (
                 <span className="pointer-events-none absolute bottom-[calc(100%+0.625rem)] left-1/2 z-50 -translate-x-1/2">
                   <motion.span
-                    className="relative flex items-center rounded-md border border-border bg-background/95 px-2.5 py-1.5 font-mono text-[0.7rem] leading-none whitespace-nowrap text-foreground shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-sm"
+                    className="relative flex items-center rounded-md border border-border bg-background/95 px-2.5 py-1.5 text-[0.7rem] leading-none whitespace-nowrap text-foreground shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-sm"
                     initial={
                       shouldReduceMotion
                         ? { opacity: 0 }

@@ -131,7 +131,7 @@ export function DepthTabs<T extends string = string>({
             <span className="relative z-10">{tab.label}</span>
             {hasCount && (
               <span
-                className={\`relative z-10 font-mono text-[11px] tabular-nums \${
+                className={\`relative z-10 text-[11px] tabular-nums \${
                   isActive ? "text-white/55" : "text-white/35"
                 }\`}
               >
