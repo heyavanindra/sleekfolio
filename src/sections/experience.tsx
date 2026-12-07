@@ -83,9 +83,8 @@ export default function Experience() {
                   onFocus={() => setHoveredRole(experience.company)}
                   onBlur={() => setHoveredRole(null)}
                   className={cn(
-                    "group relative isolate -mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left",
+                    "group relative isolate -mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left",
                     "outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
-                    "transition-transform duration-160 ease-out active:scale-[0.99]",
                   )}
                   aria-expanded={isOpen}
                 >
@@ -116,14 +115,7 @@ export default function Experience() {
                     {experience.role}
                   </span>
 
-                  <span
-                    className={cn(
-                      "text-secondary transition-colors group-hover:text-foreground",
-                      isRoleHovered && "text-foreground",
-                    )}
-                  >
-                    <ExperienceChevron open={isOpen} />
-                  </span>
+                  <ExperienceChevron open={isOpen} />
                 </button>
 
                 {/* Metadata: Employment type, Period, Duration */}
@@ -196,7 +188,17 @@ function ExperienceChevron({ open }: { open: boolean }) {
   }, [open]);
 
   return (
-    <ChevronsUpDownIcon ref={chevronsRef} duration={0.2} className="size-4" />
+    <span className="accent-keycap" aria-hidden="true">
+      <span className="accent-keycap-base corner-squircle" />
+      <span className="accent-keycap-cap corner-squircle">
+        <ChevronsUpDownIcon
+          ref={chevronsRef}
+          duration={0.2}
+          strokeWidth={2.4}
+          className="size-3.5 drop-shadow-[0_1px_0_rgba(0,0,0,0.18)]"
+        />
+      </span>
+    </span>
   );
 }
 

@@ -13,6 +13,7 @@ interface ChevronsUpDownIconProps {
   className?: string;
   duration?: number;
   size?: number;
+  strokeWidth?: number;
 }
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -20,7 +21,10 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 export const ChevronsUpDownIcon = forwardRef<
   ChevronsUpDownIconHandle,
   ChevronsUpDownIconProps
->(function ChevronsUpDownIcon({ className, duration = 0.2, size = 16 }, ref) {
+>(function ChevronsUpDownIcon(
+  { className, duration = 0.2, size = 16, strokeWidth = 1.9 },
+  ref,
+) {
   const topControls = useAnimation();
   const bottomControls = useAnimation();
   const shouldReduceMotion = useReducedMotion();
@@ -75,7 +79,7 @@ export const ChevronsUpDownIcon = forwardRef<
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.9}
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

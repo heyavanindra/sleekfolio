@@ -169,20 +169,20 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
             }
             className="rounded-2xl border border-dashed border-white/[0.1] bg-[#141312]/60 px-6 py-12 text-center"
           >
-            <p className="text-[11px] tracking-wider text-secondary/75 uppercase">
+            <p className="text-secondary/75 text-[11px] tracking-wider uppercase">
               {activeTab}
             </p>
-            <p className="mt-2 text-base font-medium text-foreground">
+            <p className="text-foreground mt-2 text-base font-medium">
               Nothing in {activeTabLabel} yet.
             </p>
-            <p className="mt-1 text-sm text-secondary">
+            <p className="text-secondary mt-1 text-sm">
               Curated links will show up here as they&apos;re added.
             </p>
             {activeTab !== "all" && entries.length > 0 && (
               <button
                 type="button"
                 onClick={() => selectTab("all")}
-                className="mt-5 inline-flex h-8 cursor-pointer touch-manipulation items-center rounded-full border border-white/[0.09] bg-white/[0.05] px-3.5 text-xs font-medium text-foreground outline-none transition-[background-color,transform] duration-150 hover:bg-white/[0.1] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent"
+                className="text-foreground focus-visible:ring-accent mt-5 inline-flex h-8 cursor-pointer touch-manipulation items-center rounded-full border border-white/[0.09] bg-white/[0.05] px-3.5 text-xs font-medium transition-[background-color,transform] duration-150 outline-none hover:bg-white/[0.1] focus-visible:ring-2 active:scale-[0.97]"
               >
                 View all entries
               </button>
@@ -210,9 +210,9 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                       href={entry.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block h-full rounded-2xl outline-none transition-transform duration-150 ease-out active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-accent"
+                      className="focus-visible:ring-accent block h-full rounded-2xl transition-transform duration-150 ease-out outline-none focus-visible:ring-2 active:scale-[0.985]"
                     >
-                      <article className="group flex h-full flex-col rounded-2xl bg-[#141312] text-foreground shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.05)] ring-1 ring-white/[0.09] transition-[box-shadow,ring-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:ring-white/[0.18]">
+                      <article className="group text-foreground flex h-full flex-col rounded-2xl bg-[#141312] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.05)] ring-1 ring-white/[0.09] transition-[box-shadow,ring-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:ring-white/[0.18]">
                         <div className="p-1 pb-0">
                           <div className="relative aspect-video overflow-hidden rounded-xl bg-white/[0.03]">
                             {entry.image ? (
@@ -222,11 +222,11 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                                   alt={entry.title}
                                   fill
                                   sizes="(max-width: 640px) 100vw, 336px"
-                                  className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                  className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:group-hover:scale-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
                                 />
                                 {isVideo && (
                                   <span
-                                    className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-[#141312]/85 text-foreground shadow-md backdrop-blur-sm"
+                                    className="text-foreground pointer-events-none absolute right-2.5 bottom-2.5 inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-[#141312]/85 shadow-md backdrop-blur-sm"
                                     aria-hidden="true"
                                   >
                                     <PlayIcon className="ml-0.5 size-3.5" />
@@ -242,39 +242,39 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                                   {entry.number}
                                 </span>
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[11px] tracking-wider text-secondary/80">
+                                  <span className="text-secondary/80 text-[11px] tracking-wider">
                                     № {entry.number}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[10px] tracking-wider text-secondary uppercase">
+                                  <span className="text-secondary inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[10px] tracking-wider uppercase">
                                     {isVideo && (
                                       <PlayIcon
-                                        className="size-2.5 text-foreground/80"
+                                        className="text-foreground/80 size-2.5"
                                         aria-hidden="true"
                                       />
                                     )}
                                     {entry.type}
                                   </span>
                                 </div>
-                                <div className="inline-flex items-center gap-1.5 text-xs text-secondary/90">
+                                <div className="text-secondary/90 inline-flex items-center gap-1.5 text-xs">
                                   <HugeiconsIcon
                                     icon={LinkSquare02Icon}
                                     size={13}
                                     strokeWidth={1.8}
-                                    className="shrink-0 text-secondary/80 transition-colors group-hover:text-foreground"
+                                    className="text-secondary/80 group-hover:text-foreground shrink-0 transition-colors"
                                   />
                                   <span className="truncate">{domain}</span>
                                 </div>
                               </div>
                             )}
                             <div
-                              className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15"
+                              className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-white/15 ring-inset"
                               aria-hidden="true"
                             />
                           </div>
                         </div>
 
                         <div className="flex flex-1 flex-col gap-2 px-4 pt-4 pb-6">
-                          <div className="flex items-center justify-between gap-2 text-sm text-secondary">
+                          <div className="text-secondary flex items-center justify-between gap-2 text-sm">
                             <time
                               className="block tabular-nums"
                               dateTime={toIsoDateTime(entry.dateAdded)}
@@ -286,12 +286,12 @@ export function ArchiveRegister({ entries }: ArchiveRegisterProps) {
                                 icon={LinkSquare02Icon}
                                 size={14}
                                 strokeWidth={1.8}
-                                className="shrink-0 text-secondary/80 transition-colors group-hover:text-foreground"
+                                className="text-secondary/80 group-hover:text-foreground shrink-0 transition-colors"
                               />
                             )}
                           </div>
 
-                          <h2 className="text-lg/tight font-medium tracking-[-0.01em] text-foreground text-balance">
+                          <h2 className="text-foreground text-lg/tight font-medium tracking-[-0.01em] text-balance">
                             {entry.title}
                           </h2>
                         </div>
