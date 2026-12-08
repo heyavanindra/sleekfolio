@@ -11,14 +11,12 @@ export const OG_CONTENT_TYPE = "image/png";
 
 const COLORS = {
   background: "#0e0d0c",
-  surface: "#151413",
+  surface: "#141312",
   foreground: "#e7e7e7",
   secondary: "#9b9b9b",
-  muted: "#6b6a67",
-  border: "rgba(255, 255, 255, 0.1)",
+  muted: "#6e6d6a",
+  border: "#2a2a2a",
   accent: "#59ca02",
-  accentSoft: "rgba(89, 202, 2, 0.14)",
-  accentBorder: "rgba(89, 202, 2, 0.35)",
 };
 
 export interface OgCardProps {
@@ -64,11 +62,11 @@ export async function renderOgCard({
 
   const titleFontSize = hasCover
     ? title.length > 42
-      ? 46
-      : 54
+      ? 48
+      : 56
     : title.length > 36
-      ? 56
-      : 66;
+      ? 58
+      : 68;
 
   return new ImageResponse(
     <div
@@ -79,48 +77,47 @@ export async function renderOgCard({
         flexDirection: "column",
         justifyContent: "space-between",
         backgroundColor: COLORS.background,
-        backgroundImage:
-          "radial-gradient(circle at 12% 0%, rgba(89, 202, 2, 0.12), transparent 45%), radial-gradient(circle at 92% 100%, rgba(255, 255, 255, 0.04), transparent 45%)",
-        padding: "56px 64px",
+        padding: "60px 68px",
         color: COLORS.foreground,
         fontFamily: "sans-serif",
       }}
     >
-      {/* Top Row: Eyebrow badge + Domain */}
+      {/* Top Header: Clean editorial eyebrow + domain */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           width: "100%",
+          borderBottom: `1px solid ${COLORS.border}`,
+          paddingBottom: "22px",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
-            padding: "8px 16px",
-            borderRadius: "9999px",
-            backgroundColor: COLORS.accentSoft,
-            border: `1px solid ${COLORS.accentBorder}`,
+            gap: "16px",
           }}
         >
-          <div
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "9999px",
-              backgroundColor: COLORS.accent,
-            }}
-          />
           <span
             style={{
               fontSize: 18,
               fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
               color: COLORS.foreground,
+              letterSpacing: "-0.01em",
+            }}
+          >
+            Avanindra Tiwari
+          </span>
+          <span style={{ fontSize: 18, color: COLORS.border }}>/</span>
+          <span
+            style={{
+              fontSize: 16,
+              fontWeight: 500,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              color: COLORS.secondary,
             }}
           >
             {eyebrow}
@@ -129,11 +126,11 @@ export async function renderOgCard({
 
         <span
           style={{
-            fontSize: 20,
+            fontSize: 16,
             fontWeight: 500,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: COLORS.secondary,
+            color: COLORS.muted,
           }}
         >
           AVANINDRA.IN
@@ -147,10 +144,10 @@ export async function renderOgCard({
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "44px",
+          gap: "48px",
           flex: 1,
-          marginTop: "32px",
-          marginBottom: "32px",
+          paddingTop: "24px",
+          paddingBottom: "24px",
         }}
       >
         <div
@@ -159,7 +156,7 @@ export async function renderOgCard({
             flexDirection: "column",
             justifyContent: "center",
             flex: 1,
-            maxWidth: hasCover ? "650px" : "980px",
+            maxWidth: hasCover ? "620px" : "980px",
           }}
         >
           <div
@@ -176,9 +173,9 @@ export async function renderOgCard({
 
           <div
             style={{
-              marginTop: "22px",
+              marginTop: "20px",
               fontSize: hasCover ? 23 : 27,
-              lineHeight: 1.45,
+              lineHeight: 1.5,
               color: COLORS.secondary,
             }}
           >
@@ -187,41 +184,53 @@ export async function renderOgCard({
               : description}
           </div>
 
-          {tags && tags.length > 0 && (
+          {/* Minimal accent rule + metadata */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
+              marginTop: "28px",
+            }}
+          >
             <div
               style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "10px",
-                marginTop: "24px",
+                width: "28px",
+                height: "3px",
+                borderRadius: "9999px",
+                backgroundColor: COLORS.accent,
               }}
-            >
-              {tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag}
-                  style={{
-                    fontSize: 17,
-                    color: COLORS.secondary,
-                    backgroundColor: "rgba(255, 255, 255, 0.05)",
-                    border: `1px solid ${COLORS.border}`,
-                    borderRadius: "8px",
-                    padding: "6px 14px",
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+            />
+            {meta && meta.length > 0 ? (
+              <span
+                style={{
+                  fontSize: 18,
+                  color: COLORS.muted,
+                  letterSpacing: "0.01em",
+                }}
+              >
+                {meta.join("  ·  ")}
+              </span>
+            ) : (
+              <span
+                style={{
+                  fontSize: 18,
+                  color: COLORS.muted,
+                }}
+              >
+                Software Engineer
+              </span>
+            )}
+          </div>
         </div>
 
         {coverSrc && (
           <div
             style={{
               display: "flex",
-              width: "380px",
-              height: "310px",
-              borderRadius: "20px",
+              width: "390px",
+              height: "330px",
+              borderRadius: "16px",
               overflow: "hidden",
               border: `1px solid ${COLORS.border}`,
               backgroundColor: COLORS.surface,
@@ -232,8 +241,8 @@ export async function renderOgCard({
             <img
               src={coverSrc}
               alt={title}
-              width={380}
-              height={310}
+              width={390}
+              height={330}
               style={{
                 width: "100%",
                 height: "100%",
@@ -244,57 +253,25 @@ export async function renderOgCard({
         )}
       </div>
 
-      {/* Footer Bar */}
+      {/* Bottom Breathing Room (kept clear of X's bottom-left title overlay) */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
-          borderTop: `1px solid ${COLORS.border}`,
-          paddingTop: "22px",
+          justifyContent: "flex-end",
           width: "100%",
+          minHeight: "24px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div
-            style={{
-              width: "32px",
-              height: "4px",
-              borderRadius: "9999px",
-              backgroundColor: COLORS.accent,
-            }}
-          />
+        {tags && tags.length > 0 && (
           <span
             style={{
-              fontSize: 22,
-              fontWeight: 600,
-              color: COLORS.foreground,
-            }}
-          >
-            Avanindra Tiwari
-          </span>
-        </div>
-
-        {meta && meta.length > 0 ? (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              fontSize: 20,
-              color: COLORS.secondary,
-            }}
-          >
-            {meta.join("  ·  ")}
-          </div>
-        ) : (
-          <span
-            style={{
-              fontSize: 20,
+              fontSize: 16,
               color: COLORS.muted,
+              letterSpacing: "0.04em",
             }}
           >
-            Software Engineer
+            {tags.slice(0, 3).join("  ·  ")}
           </span>
         )}
       </div>
