@@ -8,17 +8,14 @@ import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { TornPaperCorners } from "@/components/torn-paper-corners";
 import { craftsData } from "@/data/crafts";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Crafts — Avanindra Tiwari",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Crafts",
   description:
     "Interactive UI components and micro-interactions to copy, paste, and adapt.",
-  openGraph: {
-    title: "Crafts — Avanindra Tiwari",
-    description:
-      "Interactive UI components and micro-interactions to copy, paste, and adapt.",
-  },
-};
+  path: "/crafts",
+});
 
 export default function CraftsPage() {
   return (

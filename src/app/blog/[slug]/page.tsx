@@ -16,6 +16,7 @@ import {
   getBlogPostBySlug,
   getPublishedBlogPosts,
 } from "@/lib/blog";
+import { buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const ibmPlexSerif = IBM_Plex_Serif({
   subsets: ["latin"],
@@ -49,17 +50,14 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${post.frontmatter.title} | ${blogPostConfig.titleSuffix}`,
+  return buildPageMetadata({
+    title: post.frontmatter.title,
     description: post.frontmatter.description,
-    openGraph: {
-      title: post.frontmatter.title,
-      description: post.frontmatter.description,
-      images: post.frontmatter.image
-        ? [{ url: post.frontmatter.image }]
-        : undefined,
-    },
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+    publishedTime: post.frontmatter.date,
+    tags: post.frontmatter.tags,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -70,8 +68,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.frontmatter.title,
+    description: post.frontmatter.description,
+    datePublished: post.frontmatter.date,
+    url: `${SITE_URL}/blog/${slug}`,
+    image: `${SITE_URL}/blog/${slug}/opengraph-image`,
+    author: {
+      "@type": "Person",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    keywords: post.frontmatter.tags,
+  };
+
   return (
     <main id="main-content" className="relative z-10 min-h-screen">
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <SiteNav />
       <Container>
         <article

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Container from "@/component/container";
 import { ContactComingSoon } from "@/components/contact/contact-coming-soon";
 import { SiteNav } from "@/components/site-nav";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact — Avanindra Tiwari",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact",
   description: "Get in touch with Avanindra Tiwari.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

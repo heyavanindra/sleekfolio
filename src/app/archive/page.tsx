@@ -7,17 +7,14 @@ import { ArchiveRegister } from "@/components/archive/archive-register";
 import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { getArchiveEntries } from "@/lib/archive";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Repository of Curiosities — Avanindra Tiwari",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Repository of Curiosities",
   description:
     "A curated collection of papers, RFCs, books, and essays worth returning to.",
-  openGraph: {
-    title: "Repository of Curiosities — Avanindra Tiwari",
-    description:
-      "A curated collection of papers, RFCs, books, and essays worth returning to.",
-  },
-};
+  path: "/archive",
+});
 
 export default function ArchivePage() {
   const entries = getArchiveEntries();

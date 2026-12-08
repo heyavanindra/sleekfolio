@@ -8,8 +8,13 @@ import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { blogPageConfig } from "@/config";
 import { getPublishedBlogPosts } from "@/lib/blog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = blogPageConfig.metadata;
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog",
+  description: blogPageConfig.metadata.description,
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const posts = getPublishedBlogPosts();

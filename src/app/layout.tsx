@@ -5,6 +5,12 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { FloatingActionDock } from "@/components/floating-action-dock";
 import { GlobalClickSound } from "@/components/global-click-sound";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -13,42 +19,45 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Avanindra Tiwari — Software Engineer",
-  description:
-    "Software engineer building real-time products and full-stack systems with React, Next.js, WebSockets, and modern backend technologies.",
-
-  metadataBase: new URL("https://aviii.xyz"),
-
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s — ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Avanindra Tiwari — Software Engineer",
-    description:
-      "Software engineer building real-time products and full-stack systems.",
-    url: "https://aviii.xyz",
-    siteName: "Avanindra Tiwari",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Avanindra Tiwari Portfolio",
-      },
-    ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Avanindra Tiwari — Software Engineer",
-    description:
-      "Software engineer building real-time products and full-stack systems.",
-    images: ["/og-image.png"],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
 };
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#111111",
+  themeColor: "#0e0d0c",
 };
 
 export default function RootLayout({

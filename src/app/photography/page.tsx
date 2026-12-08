@@ -4,17 +4,14 @@ import { PhotoGallery } from "@/components/photography/photo-gallery";
 import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { allPhotographs, photoSpreads } from "@/data/photography/photos";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Photographs — Avanindra Tiwari",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Photographs",
   description:
     "A personal photography collection. Fragments of light, places, architecture, and quiet intervals recorded across 35mm and medium format.",
-  openGraph: {
-    title: "Photographs — Avanindra Tiwari",
-    description:
-      "A personal photography collection. Fragments of light, places, and quiet intervals.",
-  },
-};
+  path: "/photography",
+});
 
 export default function PhotographyPage() {
   return (
