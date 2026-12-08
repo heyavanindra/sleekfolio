@@ -136,7 +136,7 @@ export async function renderOgCard({
             color: COLORS.secondary,
           }}
         >
-          AVIII.XYZ
+          AVANINDRA.IN
         </span>
       </div>
 

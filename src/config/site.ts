@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Avanindra Tiwari",
   description:
     "Software engineer building full-stack and real-time applications with React, Next.js, WebSockets and distributed systems.",
-  url: "aviii.xyz",
+  url: "www.avanindra.in",
   author: {
     name: "Avanindra Tiwari",
     email: "heyavanindra@gmail.com",
