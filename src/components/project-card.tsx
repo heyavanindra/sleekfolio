@@ -68,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             aria-label={`Visit ${project.title} live`}
             title="Live Demo"
-            className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-secondary outline-none transition-[background-color,border-color,color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-95 focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-secondary outline-none transition-[background-color,border-color,color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-accent active:scale-95 focus-visible:text-accent focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HugeiconsIcon
               icon={LinkSquare02Icon}

@@ -59,7 +59,7 @@ html::-webkit-scrollbar {
   --font-mono: var(--font-roboto), sans-serif;
   --font-serif: var(--font-roboto), sans-serif;
   --font-blog-heading: var(--font-ibm-plex-serif), Georgia, serif;
-  --font-blog-body: var(--font-writer), var(--font-roboto), sans-serif;
+  --font-blog-body: var(--font-roboto), sans-serif;
 }
 
 body {

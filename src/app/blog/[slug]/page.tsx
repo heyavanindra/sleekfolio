@@ -2,7 +2,6 @@ import { Calendar03Icon, Undo03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
 import { IBM_Plex_Serif } from "next/font/google";
-import localFont from "next/font/local";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "next-view-transitions";
@@ -24,34 +23,6 @@ const ibmPlexSerif = IBM_Plex_Serif({
   style: ["normal", "italic"],
   variable: "--font-ibm-plex-serif",
   display: "swap",
-});
-
-const writer = localFont({
-  src: [
-    {
-      path: "../../fonts/writer/Writer-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/writer/Writer-Italic.ttf",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../../fonts/writer/Writer-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/writer/Writer-BoldItalic.ttf",
-      weight: "700",
-      style: "italic",
-    },
-  ],
-  variable: "--font-writer",
-  display: "swap",
-  adjustFontFallback: false,
 });
 
 type BlogPostPageProps = {
@@ -104,7 +75,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <SiteNav />
       <Container>
         <article
-          className={`${ibmPlexSerif.variable} ${writer.variable} pt-10 pb-28 sm:pt-14 sm:pb-36`}
+          className={`${ibmPlexSerif.variable} pt-10 pb-28 sm:pt-14 sm:pb-36`}
         >
           {/* Back to Blog Navigation */}
           <div className="mb-6 sm:mb-8">
