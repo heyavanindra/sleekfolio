@@ -19,7 +19,7 @@ export default function BlogPage() {
   const posts = getPublishedBlogPosts();
 
   return (
-    <main id="main-content" className="relative z-10 min-h-screen">
+    <main id="main-content" className="relative z-10 flex-1">
       <Container>
         <section className="pt-10 pb-28 sm:pt-14 sm:pb-36">
           {/* Back to Home Link */}
