@@ -8,7 +8,6 @@ import { Link } from "next-view-transitions";
 import Container from "@/component/container";
 import { BlogContent } from "@/components/blog/blog-content";
 import { BlogShareButton } from "@/components/blog/blog-share-button";
-import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { blogPostConfig } from "@/config";
 import {
@@ -91,7 +90,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <SiteNav />
       <Container>
         <article
           className={`${ibmPlexSerif.variable} pt-10 pb-28 sm:pt-14 sm:pb-36`}

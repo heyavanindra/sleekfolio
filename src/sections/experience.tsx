@@ -1,16 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import {
-  ChevronsUpDownIcon,
-  type ChevronsUpDownIconHandle,
-} from "@/components/chevrons-up-down-icon";
+import { useState } from "react";
 import { CompanyLogos } from "@/components/company-logos";
 import { ProjectTechAvatarGroup } from "@/components/project-tech-avatar-group";
 import { experienceConfig } from "@/config";
 import { playClickSound } from "@/lib/sound";
-import { cn } from "@/utils/cn";
 
 export default function Experience() {
   const [hoveredRole, setHoveredRole] = useState<string | null>(null);
@@ -80,19 +75,14 @@ export default function Experience() {
                   }}
                   onMouseEnter={() => setHoveredRole(experience.company)}
                   onMouseLeave={() => setHoveredRole(null)}
-                  onFocus={() => setHoveredRole(experience.company)}
-                  onBlur={() => setHoveredRole(null)}
-                  className={cn(
-                    "group relative isolate -mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
-                  )}
+                  className="experience-toggle relative isolate -mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer flex-col gap-1 rounded-xl px-3 py-2 text-left outline-hidden focus-visible:bg-white/10"
                   aria-expanded={isOpen}
                 >
                   {/* Animated Hover Pill Backdrop (no layout animation) */}
                   <AnimatePresence>
                     {isRoleHovered && (
                       <motion.span
-                        className="absolute inset-0 -z-1 rounded-xl bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+                        className="absolute inset-0 -z-1 rounded-xl bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.18)]"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -105,27 +95,25 @@ export default function Experience() {
                     )}
                   </AnimatePresence>
 
-                  <span
-                    className={cn(
-                      "font-semibold text-foreground text-sm tracking-tight sm:text-base",
-                      "transition-all duration-200 ease-out",
-                      isRoleHovered && "translate-x-0.5",
-                    )}
-                  >
-                    {experience.role}
+                  <span className="flex w-full items-center justify-between gap-3">
+                    <span className="font-semibold text-foreground text-sm tracking-tight sm:text-base">
+                      {experience.role}
+                    </span>
+                    <ExperienceChevron />
                   </span>
 
-                  <ExperienceChevron open={isOpen} />
+                  <span className="flex items-center gap-2 text-xs text-muted-foreground sm:text-[13px]">
+                    <span>{experience.employmentType || "Full-time"}</span>
+                    <span aria-hidden="true" className="text-border">
+                      |
+                    </span>
+                    <span>{period}</span>
+                    <span aria-hidden="true" className="text-border">
+                      |
+                    </span>
+                    <span>{duration}</span>
+                  </span>
                 </button>
-
-                {/* Metadata: Employment type, Period, Duration */}
-                <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground sm:text-[13px]">
-                  <span>{experience.employmentType || "Full-time"}</span>
-                  <span className="text-border">|</span>
-                  <span>{period}</span>
-                  <span className="text-border">|</span>
-                  <span>{duration}</span>
-                </div>
 
                 {/* Accordion Expandable Content (Bullet pointers) */}
                 <AnimatePresence initial={false}>
@@ -173,30 +161,23 @@ export default function Experience() {
   );
 }
 
-function ExperienceChevron({ open }: { open: boolean }) {
-  const chevronsRef = useRef<ChevronsUpDownIconHandle>(null);
-
-  useEffect(() => {
-    const controls = chevronsRef.current;
-    if (!controls) return;
-
-    if (open) {
-      controls.startAnimation();
-    } else {
-      controls.stopAnimation();
-    }
-  }, [open]);
-
+function ExperienceChevron() {
   return (
-    <span className="accent-keycap" aria-hidden="true">
-      <span className="accent-keycap-base corner-squircle" />
-      <span className="accent-keycap-cap corner-squircle">
-        <ChevronsUpDownIcon
-          ref={chevronsRef}
-          duration={0.2}
-          strokeWidth={2.4}
-          className="size-3.5 drop-shadow-[0_1px_0_rgba(0,0,0,0.18)]"
-        />
+    <span className="experience-keycap" aria-hidden="true">
+      <span className="experience-keycap-base corner-squircle" />
+      <span className="experience-keycap-cap corner-squircle">
+        <svg
+          aria-hidden="true"
+          className="experience-keycap-chevron size-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </span>
     </span>
   );

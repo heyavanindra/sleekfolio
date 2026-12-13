@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Container from "@/component/container";
 import { ArchiveRegister } from "@/components/archive/archive-register";
-import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { getArchiveEntries } from "@/lib/archive";
 import { buildPageMetadata } from "@/lib/seo";
@@ -22,7 +21,6 @@ export default function ArchivePage() {
 
   return (
     <main id="main-content" className="relative z-10 min-h-screen">
-      <SiteNav />
       <Container>
         <section className="pt-10 pb-28 sm:pt-14 sm:pb-36">
           {/* Back to Home Link */}

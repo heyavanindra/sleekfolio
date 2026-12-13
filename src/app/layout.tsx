@@ -3,8 +3,8 @@ import { Roboto } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import { FloatingActionDock } from "@/components/floating-action-dock";
 import { GlobalClickSound } from "@/components/global-click-sound";
+import { SiteNav } from "@/components/site-nav";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -77,8 +77,8 @@ export default function RootLayout({
           </a>
           <Analytics />
           <GlobalClickSound />
+          <SiteNav />
           {children}
-          <FloatingActionDock />
         </body>
       </html>
     </ViewTransitions>

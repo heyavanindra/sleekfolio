@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/component/container";
 import { PhotoGallery } from "@/components/photography/photo-gallery";
-import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { allPhotographs, photoSpreads } from "@/data/photography/photos";
 import { buildPageMetadata } from "@/lib/seo";
@@ -16,7 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function PhotographyPage() {
   return (
     <main id="main-content" className="relative z-10 min-h-screen">
-      <SiteNav />
 
       {/* 1. Masthead: anchored to standard narrow reading column (~672px) */}
       <Container>

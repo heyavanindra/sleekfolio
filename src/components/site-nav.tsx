@@ -7,6 +7,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
+import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Link, useTransitionRouter } from "next-view-transitions";
 import type { MouseEvent, SVGProps } from "react";
@@ -40,8 +41,6 @@ const navItems = [
 const NAV_EASE = [0.23, 1, 0.32, 1] as const;
 const OPACITY_EASE = [0.25, 0.1, 0.25, 1] as const;
 const MENU_EXIT_MS = 220;
-const SCROLL_ENTER_PX = 24;
-const SCROLL_EXIT_PX = 12;
 
 type ActiveHash = "" | "#work" | "#contact";
 
@@ -57,7 +56,6 @@ function isModifiedPrimaryClick(event: MouseEvent<HTMLAnchorElement>) {
 
 export function SiteNav() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState<ActiveHash>("");
   const shouldReduceMotion = useReducedMotion();
@@ -203,10 +201,9 @@ export function SiteNav() {
   }, [clearNavTimer]);
 
   useEffect(() => {
-    setIsScrolled(scrollY.get() > SCROLL_ENTER_PX);
-  }, [scrollY]);
+    closeMenu();
+    clearNavTimer();
 
-  useEffect(() => {
     if (pathname !== "/") {
       setActiveHash("");
       return;
@@ -236,15 +233,9 @@ export function SiteNav() {
     return () => {
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [computeHashFromScroll, pathname, scrollY]);
+  }, [clearNavTimer, closeMenu, computeHashFromScroll, pathname, scrollY]);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled((prev) => {
-      if (!prev && latest > SCROLL_ENTER_PX) return true;
-      if (prev && latest < SCROLL_EXIT_PX) return false;
-      return prev;
-    });
-
     if (pathname === "/" && performance.now() >= scrollLockUntilRef.current) {
       setActiveHash(computeHashFromScroll(latest));
     }
@@ -284,30 +275,19 @@ export function SiteNav() {
     };
   }, [closeMenu, isMenuOpen]);
 
-  const navTransition = shouldReduceMotion
-    ? { duration: 0.15, ease: "easeOut" as const }
-    : { duration: 0.28, ease: NAV_EASE };
-
   return (
     <>
       <div className="h-5 md:h-9" aria-hidden="true" />
       <header className="pointer-events-none sticky top-3 z-40 w-full sm:top-4">
         <Container>
-          <motion.nav
+          <nav
             ref={navRef}
-            initial={false}
-            animate={{
-              maxWidth: isScrolled && !shouldReduceMotion ? "35rem" : "42rem",
-            }}
-            transition={navTransition}
-            className="pointer-events-auto relative mx-auto flex h-12 w-full items-center justify-between rounded-full border border-white/[0.09] bg-[#141312] pr-1.5 pl-[18px] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65),0_4px_12px_-2px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] sm:pr-2"
-            onMouseLeave={() => setHoveredIndex(null)}
+            className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#141312] pr-1.5 pl-[18px] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65),0_4px_12px_-2px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:pr-2"
           >
             <Link
               href="/"
               aria-label="Avanindra Tiwari home"
               className="site-brand-mark shrink-0"
-              onMouseEnter={() => setHoveredIndex(null)}
               onClick={(event) => {
                 if (isMenuOpen) {
                   handleMobileLinkClick(event, "/");
@@ -332,61 +312,46 @@ export function SiteNav() {
                   : undefined;
 
                 return (
-                  <Link
+                  <NextLink
                     key={item.href}
                     href={item.href}
                     aria-current={ariaCurrent}
                     onClick={(event) =>
                       handleDesktopLinkClick(event, item.href)
                     }
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onFocus={() => setHoveredIndex(index)}
-                    onBlur={() => setHoveredIndex(null)}
-                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setHoveredIndex(index);
+                    }}
+                    onPointerLeave={() => setHoveredIndex(null)}
+                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${
                       isActive
                         ? "text-foreground"
                         : "text-secondary hover:text-foreground"
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId={
-                          shouldReduceMotion
-                            ? undefined
-                            : "site-nav-active-pill"
-                        }
-                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.11] ring-1 ring-inset ring-white/[0.08]"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0.12 }
-                            : { type: "spring", duration: 0.28, bounce: 0 }
-                        }
-                        aria-hidden="true"
-                      />
-                    )}
                     <AnimatePresence>
-                      {isHovered && !isActive && (
+                      {isHovered && (
                         <motion.span
                           layoutId={
                             shouldReduceMotion
                               ? undefined
                               : "site-nav-hover-pill"
                           }
-                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{
-                            type: "spring",
-                            duration: 0.22,
-                            bounce: 0,
-                          }}
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", duration: 0.22, bounce: 0 }
+                          }
                           aria-hidden="true"
                         />
                       )}
                     </AnimatePresence>
                     <span className="relative z-10">{item.label}</span>
-                  </Link>
+                  </NextLink>
                 );
               })}
             </div>
@@ -402,7 +367,7 @@ export function SiteNav() {
               aria-label={
                 isMenuOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="relative inline-flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.05] text-foreground select-none outline-none transition-[background-color,border-color,transform] duration-150 before:absolute before:-inset-1.5 before:content-[''] hover:bg-white/[0.09] focus-visible:ring-2 focus-visible:ring-accent sm:hidden"
+              className="relative inline-flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white/[0.05] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_0_rgba(0,0,0,0.25)] select-none outline-none transition-[background-color,transform] duration-150 before:absolute before:-inset-1.5 before:content-[''] hover:bg-white/[0.09] focus-visible:ring-2 focus-visible:ring-accent sm:hidden"
             >
               <span
                 className="t-icon-swap pointer-events-none size-4"
@@ -456,7 +421,7 @@ export function SiteNav() {
                           },
                         }
                   }
-                  className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl border border-white/[0.09] bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.07)] sm:hidden"
+                  className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:hidden"
                 >
                   <div className="flex flex-col gap-0.5">
                     {navItems.map((item, index) => {
@@ -491,19 +456,13 @@ export function SiteNav() {
                             onClick={(event) =>
                               handleMobileLinkClick(event, item.href)
                             }
-                            className={`flex h-11 touch-manipulation items-center justify-between rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${
+                            className={`flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 hover:bg-white/[0.07] active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${
                               isActive
-                                ? "bg-white/[0.08] text-foreground"
-                                : "text-secondary hover:bg-white/[0.07] hover:text-foreground"
+                                ? "text-foreground"
+                                : "text-secondary hover:text-foreground"
                             }`}
                           >
                             <span>{item.label}</span>
-                            {isActive && (
-                              <span
-                                className="size-1.5 rounded-full bg-foreground/80"
-                                aria-hidden="true"
-                              />
-                            )}
                           </Link>
                         </motion.div>
                       );
@@ -512,7 +471,7 @@ export function SiteNav() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.nav>
+          </nav>
         </Container>
       </header>
     </>

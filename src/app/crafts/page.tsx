@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Container from "@/component/container";
 import { CraftShowcase } from "@/components/crafts/craft-showcase";
-import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { TornPaperCorners } from "@/components/torn-paper-corners";
 import { craftsData } from "@/data/crafts";
@@ -20,7 +19,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function CraftsPage() {
   return (
     <main id="main-content" className="relative z-10 min-h-screen">
-      <SiteNav />
       <TornPaperCorners />
       <Container>
         <section className="relative z-10 pt-10 pb-28 sm:pt-14 sm:pb-36">

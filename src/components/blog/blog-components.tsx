@@ -73,7 +73,7 @@ export function CodeBadge({
     >
       {/* Engineered Status Dot with Glow */}
       <span
-        className="size-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]"
+        className="size-1.5 shrink-0 rounded-full bg-secondary shadow-[0_0_6px_rgba(255,255,255,0.24)]"
         aria-hidden="true"
       />
 

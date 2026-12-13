@@ -54,7 +54,7 @@ export function BlogShareButton({ title, url }: BlogShareButtonProps) {
           icon={Tick01Icon}
           size={14}
           strokeWidth={2}
-          className="text-emerald-400"
+          className="text-foreground"
         />
       ) : (
         <HugeiconsIcon

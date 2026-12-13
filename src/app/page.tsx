@@ -1,5 +1,4 @@
 import Container from "@/component/container";
-import { SiteNav } from "@/components/site-nav";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Blog from "@/sections/blog";
@@ -27,7 +26,6 @@ export default function Home() {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <SiteNav />
       <Container>
         <Hero />
         {/* <About /> */}

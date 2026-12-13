@@ -198,7 +198,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
                       <CopyIcon className="size-full" />
                     </span>
                     <span className="t-icon" data-icon="b">
-                      <CheckIcon className="size-full text-emerald-400" />
+                      <CheckIcon className="size-full text-foreground" />
                     </span>
                   </span>
                 </button>
@@ -243,7 +243,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
                       <CopyIcon className="size-full" />
                     </span>
                     <span className="t-icon" data-icon="b">
-                      <CheckIcon className="size-full text-emerald-400" />
+                      <CheckIcon className="size-full text-foreground" />
                     </span>
                   </span>
                   <span>{copiedCode ? "Copied" : "Copy"}</span>
@@ -288,7 +288,7 @@ export function CraftShowcase({ craft }: CraftShowcaseProps) {
               <CopyIcon className="size-full" />
             </span>
             <span className="t-icon" data-icon="b">
-              <CheckIcon className="size-full text-emerald-400" />
+              <CheckIcon className="size-full text-foreground" />
             </span>
           </span>
           <span>{copiedCode ? "Copied" : "Copy code"}</span>

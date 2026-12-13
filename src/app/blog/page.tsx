@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Container from "@/component/container";
 import { BlogPreviewList } from "@/components/blog/blog-preview-list";
-import { SiteNav } from "@/components/site-nav";
 import { TextReveal } from "@/components/text-reveal";
 import { blogPageConfig } from "@/config";
 import { getPublishedBlogPosts } from "@/lib/blog";
@@ -21,7 +20,6 @@ export default function BlogPage() {
 
   return (
     <main id="main-content" className="relative z-10 min-h-screen">
-      <SiteNav />
       <Container>
         <section className="pt-10 pb-28 sm:pt-14 sm:pb-36">
           {/* Back to Home Link */}
