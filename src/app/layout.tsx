@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
+import Script from "next/script";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -69,6 +70,13 @@ export default function RootLayout({
     <ViewTransitions>
       <html lang="en" className={`${roboto.variable} h-full antialiased`}>
         <body className="flex min-h-full flex-col">
+          {process.env.NODE_ENV === "development" && (
+            <Script
+              src="https://unpkg.com/react-grab@0.2.0/dist/index.global.js"
+              crossOrigin="anonymous"
+              strategy="beforeInteractive"
+            />
+          )}
           <a
             href="#main-content"
             className="sr-only fixed top-3 left-3 z-50 rounded-sm bg-foreground px-3 py-2 text-sm font-medium text-background focus-visible:not-sr-only focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

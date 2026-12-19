@@ -29,10 +29,6 @@ const navItems = [
     href: "/archive",
   },
   {
-    label: "Crafts",
-    href: "/crafts",
-  },
-  {
     label: "Contact",
     href: "/contact",
   },

@@ -11,12 +11,9 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <main
-      id="main-content"
-      className="relative z-10 flex min-h-screen flex-col"
-    >
+    <main id="main-content" className="relative z-10 flex-1">
       <Container>
-        <section className="flex min-h-[calc(100vh-8rem)] items-center py-20 pb-32 sm:pb-36">
+        <section className="pb-12 [@media(max-height:30rem)]:pb-4">
           <ContactComingSoon />
         </section>
       </Container>

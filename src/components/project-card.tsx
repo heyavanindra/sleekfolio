@@ -1,6 +1,7 @@
 import { LinkSquare02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
+import { LinkTooltipGroup } from "@/components/link-tooltip-group";
 import { ProjectTechAvatarGroup } from "@/components/project-tech-avatar-group";
 import { SocialIcons } from "@/components/social-icons";
 import type { ProjectItem } from "@/config";
@@ -58,16 +59,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <ProjectTechAvatarGroup
           label={`${project.title} tech stack`}
           stack={project.stack}
-          className="mt-0 pl-0"
+          className="mt-0 pl-0 [&>li+li]:-ml-2.5"
         />
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <LinkTooltipGroup
+          label={`${project.title} links`}
+          className="flex shrink-0 items-center gap-1.5"
+        >
           <a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${project.title} live`}
-            title="Live Demo"
+            data-tooltip="Live Demo"
             className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-secondary outline-none transition-[background-color,border-color,color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-accent active:scale-95 focus-visible:text-accent focus-visible:ring-2 focus-visible:ring-accent"
           >
             <HugeiconsIcon
@@ -81,12 +85,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${project.title} source on GitHub`}
-            title="GitHub Repository"
+            data-tooltip="GitHub Repository"
             className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-secondary outline-none transition-[background-color,border-color,color,transform] duration-150 hover:border-white/[0.15] hover:bg-white/[0.08] hover:text-foreground active:scale-95 focus-visible:ring-2 focus-visible:ring-accent"
           >
             <SocialIcons.github className="size-3.5" />
           </a>
-        </div>
+        </LinkTooltipGroup>
       </div>
     </article>
   );

@@ -5,7 +5,7 @@ My personal site for selected work, writing about software, and experiments in h
 [Visit avanindra.in](https://www.avanindra.in/)
 
 - **Writing** covers building software and what I learn along the way. [Read the articles](https://www.avanindra.in/blog)
-- **Crafts** collects interactive UI experiments, starting with keyboard-navigable Depth Tabs and the code behind them. [Try the components](https://www.avanindra.in/crafts)
+- **Crafts** collects interactive UI experiments, starting with keyboard-navigable Depth Tabs and the code behind them.
 - **Repository of Curiosities** is a reading archive for papers, RFCs, books, and essays worth coming back to. [Browse the archive](https://www.avanindra.in/archive)
 - **Photographs** brings together frames from 35mm and medium format. [View the photographs](https://www.avanindra.in/photography)
 
