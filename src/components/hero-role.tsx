@@ -79,12 +79,12 @@ export function HeroRole({ roles }: HeroRoleProps) {
   }, []);
 
   return (
-    <p className="text-xs text-secondary sm:text-sm">
+    <p className="text-sm text-secondary max-sm:-ms-0.5">
       <span className="sr-only">{primaryRole}</span>
       <span
         ref={badgeRef}
         aria-hidden="true"
-        className="relative inline-flex max-w-full overflow-hidden rounded-lg bg-white/[0.045] align-top shadow-[0_1px_2px_rgb(0_0_0/0.5),0_5px_12px_-4px_rgb(0_0_0/0.55)] transition-[width] delay-50 duration-400 ease-out motion-reduce:transition-none"
+        className="relative inline-flex max-w-full overflow-hidden rounded-lg bg-white/[0.045] align-top shadow-[0_1px_2px_rgb(0_0_0/0.5),0_5px_12px_-4px_rgb(0_0_0/0.55)] transition-[width] delay-50 duration-400 ease-out max-sm:inset-shadow-[0_0_0_1px_rgb(255_255_255/0.11)] motion-reduce:transition-none"
       >
         <span
           ref={measureRef}
