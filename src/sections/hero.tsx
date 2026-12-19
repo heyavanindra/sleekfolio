@@ -1,34 +1,22 @@
+import { HeroRole } from "@/components/hero-role";
 import { SocialLinks } from "@/components/social-links";
 import { heroConfig } from "@/config";
 
 const Hero = () => {
   return (
     <section className="pt-14 md:pt-16">
-      <p className="type-page-title font-extrabold! max-w-full wrap-break-words text-pretty">
-        {heroConfig.name}
-      </p>
-
-      <h1 className="type-body-lg mt-6 max-w-3xl wrap-break-word text-pretty">
-        {heroConfig.headline}
-      </h1>
+      <header className="flex flex-col flex-wrap items-start gap-x-3 gap-y-2 min-[375px]:flex-row min-[375px]:items-center sm:gap-x-4">
+        <h1 className="text-[1.625rem]/tight font-semibold tracking-tight text-foreground min-[480px]:text-3xl/tight sm:text-4xl/tight">
+          {heroConfig.name}
+        </h1>
+        <HeroRole roles={heroConfig.roles} />
+      </header>
 
       <p className="type-body mt-6 max-w-xl text-pretty">
         {heroConfig.description}
       </p>
-      {/* 
-      <div className="mt-7 flex flex-wrap gap-x-4 gap-y-2">
-        <Link href="/#work" className="portfolio-link">
-          View work
-        </Link>
-        <Link href="/#experience" className="portfolio-link">
-          Experience
-        </Link>
-        <Link href="/#contact" className="portfolio-link">
-          Contact
-        </Link>
-      </div> */}
 
-      <div className="mt-8">
+      <div className="mt-7 sm:mt-8">
         <SocialLinks links={heroConfig.links} />
       </div>
     </section>

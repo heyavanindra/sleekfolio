@@ -273,8 +273,8 @@ export function SiteNav() {
 
   return (
     <>
-      <div className="h-5 md:h-9" aria-hidden="true" />
-      <header className="pointer-events-none sticky top-3 z-40 w-full sm:top-4">
+      <div className="h-3 md:h-6" aria-hidden="true" />
+      <header className="pointer-events-none sticky top-3 z-40 w-full pb-2 md:top-6 md:pb-3">
         <Container>
           <nav
             ref={navRef}
