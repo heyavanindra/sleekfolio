@@ -279,9 +279,9 @@ export function SiteNav() {
         <Container>
           <nav
             ref={navRef}
-            className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#141312] pr-1.5 pl-[18px] shadow-[0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14] sm:pr-2"
+            className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#1b1a18] pr-1.5 pl-[18px] shadow-[0_1px_4px_rgba(0,0,0,0.9),0_8px_20px_-4px_rgba(0,0,0,0.9)] sm:pr-2"
           >
-            <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-10 w-[34px] -rotate-[30deg] select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" />
+            <SantaHat className="pointer-events-none absolute -top-[13px] -left-[10.6px] z-10 w-[34px] -rotate-[31.4deg] select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" />
             <Link
               href="/"
               aria-label="Avanindra Tiwari home"
@@ -419,7 +419,7 @@ export function SiteNav() {
                           },
                         }
                   }
-                  className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:hidden"
+                  className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl bg-[#1b1a18] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:hidden"
                 >
                   <div className="flex flex-col gap-0.5">
                     {navItems.map((item, index) => {

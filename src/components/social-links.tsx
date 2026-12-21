@@ -16,10 +16,10 @@ type SocialLinksProps = {
 };
 
 const finePointerHover =
-  "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground";
+  "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#242320] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground";
 
 const socialLinkClass = cn(
-  "inline-flex size-9 items-center justify-center rounded-lg bg-white/[0.04] text-secondary shadow-[0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14]",
+  "inline-flex size-9 items-center justify-center rounded-lg bg-[#1b1a18] text-secondary shadow-[0_1px_4px_rgba(0,0,0,0.9),0_8px_20px_-4px_rgba(0,0,0,0.9)]",
   finePointerHover,
   "motion-safe:active:scale-95",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
