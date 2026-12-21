@@ -1,0 +1,116 @@
+---
+title: "From Event-Driven to State-Driven Synchronization"
+description: "How I moved from event-driven to state-driven synchronization while building a collaborative application."
+image: "/blog/when-every-interaction-needs-a-socket-event.png"
+publishedAt: "2026-12-21"
+date: "2026-12-21"
+readingTime: "3 min read"
+tags:
+  - Real-Time Systems
+  - WebSockets
+  - Software Architecture
+isPublished: true
+---
+
+I was working on a personal project where I needed to implement real-time synchronization between multiple connected clients.
+
+The idea seemed straightforward.
+
+Whenever a user performed an action, I would emit an event through a WebSocket. Other connected clients would listen for that event and apply the corresponding change to their local application state.
+
+A user updates a record? Emit an update event.
+
+A user deletes something? Emit a delete event.
+
+A user changes a setting? Emit a settings update.
+
+Essentially, **something happens → emit an event → other clients react.**
+
+This is what I was thinking of as event-driven synchronization.
+
+Simple enough, right?
+
+That's what I thought, too.
+
+## When things started getting complicated
+
+Imagine I have a function called `handleUpdate()`.
+
+It handles changes made by a user. Once the update is complete, I need to emit a socket event so other connected clients can receive the latest changes.
+
+No big deal. I add the socket emission.
+
+Now imagine adding more functionality:
+
+- Updating a user's profile.
+- Changing a task's status.
+- Modifying shared information.
+- Adding or removing a record.
+- Updating permissions.
+- Changing application settings.
+
+Every time I introduced new functionality that modified application data, I had to remember to add the corresponding socket emission.
+
+And that's where the problem started.
+
+**My synchronization logic was becoming tightly coupled to my UI event handlers.**
+
+Every new feature meant another place where I had to remember to handle synchronization.
+
+Miss one socket emission, and that particular operation would work perfectly for the local user but fail to synchronize with everyone else.
+
+I didn't want synchronization to depend on whether I remembered to add a socket emission in every handler.
+
+I wanted it to happen automatically whenever the underlying data changed.
+
+## What if I synchronized the state instead?
+
+This led me to a different way of thinking about the problem.
+
+Instead of asking:
+
+*Which event should I emit when a user does something?*
+
+I started asking:
+
+*What actually changed in the application state?*
+
+Think about it.
+
+Every meaningful interaction that modifies application data eventually changes its underlying state.
+
+Updating a profile changes its properties.
+
+Changing a task's status modifies its current state.
+
+Adding or removing a record changes the data collection.
+
+The UI event is just one way of causing that change.
+
+So, what if I moved the synchronization logic out of individual event handlers and attached it to the application state itself?
+
+That's the idea behind **state-driven synchronization**.
+
+Instead of manually emitting socket events from every interaction handler, I could observe changes to the relevant application state.
+
+Whenever that state changes, the synchronization layer identifies what changed and sends the necessary update to connected clients.
+
+The flow becomes:
+
+**User interaction → State update → Detect changes → Synchronize.**
+
+Now, the event handler only needs to handle the interaction and update the local state.
+
+It doesn't need to know anything about WebSockets.
+
+Synchronization becomes a separate responsibility.
+
+## The difference in how I think about it
+
+With event-driven synchronization, I'm responsible for remembering to communicate every relevant action.
+
+With state-driven synchronization, I'm responsible for keeping the state accurate and letting the synchronization layer observe its changes.
+
+That changes where the responsibility lives.
+
+And that's what made the second approach interesting to me.
