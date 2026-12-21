@@ -3,7 +3,7 @@ import {
   getBlogPostBySlug,
   getPublishedBlogPosts,
 } from "@/lib/blog";
-import { renderOgCard } from "@/lib/og-card";
+import { renderCoverOgImage, renderOgCard } from "@/lib/og-card";
 
 export const alt = "Blog Post — Avanindra Tiwari";
 export const size = { width: 1200, height: 630 };
@@ -29,6 +29,16 @@ export default async function Image({
       title: "Blog — Avanindra Tiwari",
       description: "Notes on engineering, product systems, and software craft.",
     });
+  }
+
+  if (post.frontmatter.image) {
+    const cover = await renderCoverOgImage(
+      post.frontmatter.image,
+      post.frontmatter.title,
+    );
+    if (cover) {
+      return cover;
+    }
   }
 
   return renderOgCard({

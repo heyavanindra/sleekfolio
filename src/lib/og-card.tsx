@@ -49,6 +49,41 @@ async function loadLocalImageDataUri(publicPath?: string) {
   }
 }
 
+export async function renderCoverOgImage(coverImagePath: string, alt: string) {
+  const coverSrc = await loadLocalImageDataUri(coverImagePath);
+
+  if (!coverSrc) {
+    return null;
+  }
+
+  return new ImageResponse(
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        backgroundColor: COLORS.background,
+      }}
+    >
+      {/* biome-ignore lint/performance/noImgElement: ImageResponse requires native img elements */}
+      <img
+        src={coverSrc}
+        alt={alt}
+        width={OG_IMAGE_SIZE.width}
+        height={OG_IMAGE_SIZE.height}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
+      />
+    </div>,
+    {
+      ...OG_IMAGE_SIZE,
+    },
+  );
+}
+
 export async function renderOgCard({
   eyebrow,
   title,
