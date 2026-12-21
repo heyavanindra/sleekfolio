@@ -14,6 +14,8 @@ interface PageMetadataOptions {
   type?: "website" | "article";
   publishedTime?: string;
   tags?: string[];
+  image?: string;
+  imageAlt?: string;
 }
 
 export function buildPageMetadata({
@@ -23,9 +25,19 @@ export function buildPageMetadata({
   type = "website",
   publishedTime,
   tags,
+  image,
+  imageAlt,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path === "/" ? "/" : path.replace(/\/+$/, "");
   const fullTitle = `${title} — ${SITE_NAME}`;
+  const socialImages = image
+    ? [
+        {
+          url: image,
+          alt: imageAlt ?? title,
+        },
+      ]
+    : undefined;
 
   return {
     title,
@@ -40,6 +52,7 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type,
+      ...(socialImages ? { images: socialImages } : {}),
       ...(type === "article"
         ? {
             publishedTime,
@@ -52,6 +65,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
+      ...(socialImages ? { images: socialImages } : {}),
     },
   };
 }

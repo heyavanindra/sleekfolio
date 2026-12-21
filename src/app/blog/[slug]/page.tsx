@@ -56,6 +56,8 @@ export async function generateMetadata({
     type: "article",
     publishedTime: post.frontmatter.date,
     tags: post.frontmatter.tags,
+    image: post.frontmatter.image,
+    imageAlt: post.frontmatter.title,
   });
 }
 
@@ -74,7 +76,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.frontmatter.description,
     datePublished: post.frontmatter.date,
     url: `${SITE_URL}/blog/${slug}`,
-    image: `${SITE_URL}/blog/${slug}/opengraph-image`,
+    image: post.frontmatter.image
+      ? `${SITE_URL}${post.frontmatter.image}`
+      : `${SITE_URL}/blog/${slug}/opengraph-image`,
     author: {
       "@type": "Person",
       name: SITE_NAME,
