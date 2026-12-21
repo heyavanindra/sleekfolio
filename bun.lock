@@ -22,6 +22,7 @@
         "next-view-transitions": "^0.3.5",
         "react": "19.2.4",
         "react-dom": "19.2.4",
+        "react-snowfall": "^2.4.0",
         "react-sounds": "^1.2.0",
         "rehype-pretty-code": "^0.14.4",
         "remark-gfm": "^4.0.1",
@@ -963,6 +964,10 @@
     "react": ["react@19.2.4", "", {}, "sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ=="],
 
     "react-dom": ["react-dom@19.2.4", "", { "dependencies": { "scheduler": "^0.27.0" }, "peerDependencies": { "react": "^19.2.4" } }, "sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ=="],
+
+    "react-fast-compare": ["react-fast-compare@3.2.4", "", {}, "sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw=="],
+
+    "react-snowfall": ["react-snowfall@2.4.0", "", { "dependencies": { "react-fast-compare": "^3.2.2" }, "peerDependencies": { "react": "^16.8 || 17.x || 18.x || 19.x", "react-dom": "^16.8 || 17.x || 18.x || 19.x" } }, "sha512-KAPMiGnxt11PEgC2pTVrTQsvk5jt1kLUtG+ZamiKLphTZ7GiYT1Aa5kX6jp4jKWq1kqJHchnGT9CDm4g86A5Gg=="],
 
     "react-sounds": ["react-sounds@1.2.0", "", { "dependencies": { "howler": "^2.2.3" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" }, "bin": { "react-sounds-cli": "bin/react-sounds-cli.js" } }, "sha512-SP6sXo4UDpn5fYGN3fPUElDdi1Gbjipomkxh0UqLp8j+8FgCF47edaQPfDGbAC+0KH36CCImtRp2PoaTyDAnSQ=="],
 

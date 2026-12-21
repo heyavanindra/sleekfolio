@@ -13,6 +13,7 @@ import { Link, useTransitionRouter } from "next-view-transitions";
 import type { MouseEvent, SVGProps } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Container from "@/component/container";
+import { SantaHat } from "@/components/santa-hat";
 import { SiteLogo } from "@/components/site-logo";
 
 const navItems = [
@@ -273,13 +274,14 @@ export function SiteNav() {
 
   return (
     <>
-      <div className="h-3 md:h-6" aria-hidden="true" />
-      <header className="pointer-events-none sticky top-3 z-40 w-full pb-2 md:top-6 md:pb-3">
+      <div className="h-6" aria-hidden="true" />
+      <header className="pointer-events-none sticky top-6 z-40 w-full pb-2 md:pb-3">
         <Container>
           <nav
             ref={navRef}
-            className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#141312] pr-1.5 pl-[18px] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65),0_4px_12px_-2px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:pr-2"
+            className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#141312] pr-1.5 pl-[18px] shadow-[0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14] sm:pr-2"
           >
+            <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-10 w-[34px] -rotate-[30deg] select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" />
             <Link
               href="/"
               aria-label="Avanindra Tiwari home"

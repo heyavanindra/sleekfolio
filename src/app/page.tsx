@@ -1,4 +1,5 @@
 import Container from "@/component/container";
+import { HomeSnowfall } from "@/components/home-snowfall";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Blog from "@/sections/blog";
@@ -21,19 +22,22 @@ const personJsonLd = {
 export default function Home() {
   return (
     <main id="main-content" className="relative z-10 overflow-x-clip">
+      <HomeSnowfall />
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Container>
-        <Hero />
-        {/* <About /> */}
-        <Projects />
-        <Experience />
-        <Blog />
-        <Footer />
-      </Container>
+      <div className="relative z-[2]">
+        <Container>
+          <Hero />
+          {/* <About /> */}
+          <Projects />
+          <Experience />
+          <Blog />
+          <Footer />
+        </Container>
+      </div>
     </main>
   );
 }
