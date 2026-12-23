@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Container from "@/component/container";
 import { SantaHat } from "@/components/santa-hat";
 import { SiteLogo } from "@/components/site-logo";
+import { Frost } from "./frost";
 
 const navItems = [
   // {
@@ -281,11 +282,12 @@ export function SiteNav() {
             ref={navRef}
             className="pointer-events-auto relative mx-auto flex h-12 w-full max-w-[42rem] items-center justify-between rounded-full bg-[#141312] pr-1.5 pl-[18px] shadow-[0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14] sm:pr-2"
           >
-            <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-10 w-[34px] -rotate-[30deg] select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" />
+            <Frost />
+            <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-20 w-[34px] -rotate-[30deg] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] select-none" />
             <Link
               href="/"
               aria-label="Avanindra Tiwari home"
-              className="site-brand-mark shrink-0"
+              className="site-brand-mark z-10 shrink-0"
               onClick={(event) => {
                 if (isMenuOpen) {
                   handleMobileLinkClick(event, "/");
@@ -299,7 +301,7 @@ export function SiteNav() {
             </Link>
 
             {/* Desktop navigation links */}
-            <div className="site-nav-items relative hidden items-center gap-1 sm:flex sm:gap-1.5">
+            <div className="site-nav-items relative z-10 hidden items-center gap-1 sm:flex sm:gap-1.5">
               {navItems.map((item, index) => {
                 const isActive = isItemActive(item.href);
                 const isHovered = hoveredIndex === index;
@@ -321,7 +323,7 @@ export function SiteNav() {
                       if (event.pointerType === "mouse") setHoveredIndex(index);
                     }}
                     onPointerLeave={() => setHoveredIndex(null)}
-                    className={`relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent sm:text-[14.5px] ${
+                    className={`focus-visible:ring-accent relative isolate inline-flex h-8 items-center rounded-full px-3 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 sm:text-[14.5px] ${
                       isActive
                         ? "text-foreground"
                         : "text-secondary hover:text-foreground"
@@ -365,7 +367,7 @@ export function SiteNav() {
               aria-label={
                 isMenuOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="relative inline-flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white/[0.05] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_0_rgba(0,0,0,0.25)] select-none outline-none transition-[background-color,transform] duration-150 before:absolute before:-inset-1.5 before:content-[''] hover:bg-white/[0.09] focus-visible:ring-2 focus-visible:ring-accent sm:hidden"
+              className="text-foreground focus-visible:ring-accent relative z-10 inline-flex size-9 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_0_rgba(0,0,0,0.25)] transition-[background-color,transform] duration-150 outline-none select-none before:absolute before:-inset-1.5 before:content-[''] hover:bg-white/[0.09] focus-visible:ring-2 sm:hidden"
             >
               <span
                 className="t-icon-swap pointer-events-none size-4"
@@ -454,7 +456,7 @@ export function SiteNav() {
                             onClick={(event) =>
                               handleMobileLinkClick(event, item.href)
                             }
-                            className={`flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium select-none outline-none transition-[background-color,color,transform] duration-150 hover:bg-white/[0.07] active:scale-[0.98] active:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-accent ${
+                            className={`focus-visible:ring-accent flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 outline-none select-none hover:bg-white/[0.07] focus-visible:ring-2 active:scale-[0.98] active:bg-white/[0.1] ${
                               isActive
                                 ? "text-foreground"
                                 : "text-secondary hover:text-foreground"
