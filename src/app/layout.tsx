@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import Script from "next/script";
 import { ViewTransitions } from "next-view-transitions";
+import "@vepando/liquid-glass-react/style.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { GlobalClickSound } from "@/components/global-click-sound";

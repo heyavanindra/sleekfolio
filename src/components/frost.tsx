@@ -166,8 +166,7 @@ function buildCornerZone(
     tEnd: Math.min(1, delayOffset + 0.78),
   });
 
-  // 1. Wide, silky, low-opacity cool slate-ice corner haze (like Antigravity's soft corner bloom)
-  // Primary wide atmospheric bloom seated near the corner shoulder
+  // 1. Wide, silky, low-opacity cool slate-ice corner haze
   const cornerPt = mapPoint(w - r * 0.25, r * 0.28);
   scene.hazes.push({
     x: cornerPt.x,
@@ -179,7 +178,6 @@ function buildCornerZone(
     tEnd: clamp01(delayOffset + 0.68),
   });
 
-  // Secondary softer mist hugging slightly tighter into the curved corner
   const tightPt = mapPoint(w - r * 0.12, r * 0.42);
   scene.hazes.push({
     x: tightPt.x,
@@ -191,16 +189,14 @@ function buildCornerZone(
     tEnd: clamp01(delayOffset + 0.52),
   });
 
-  // 2. Starry, crisp pinpoint frost dust scattered generously across the frosted corner wedge
+  // 2. Starry, crisp pinpoint frost dust scattered across the frosted corner wedge
   const dustCount = Math.round((155 + reachX * 0.95) * strength);
   for (let i = 0; i < dustCount; i++) {
-    // Biased toward the corner (x near w, y near 0 in top-right space), tapering softly inward
     const ux = rand() ** 1.55;
     const uy = rand() ** 1.45;
     const dx = ux * (reachX + r * 0.9);
     const dy = uy * h * 1.05;
 
-    // Soft diagonal elliptical envelope so dust fades naturally into the dark pill interior
     const envDist = Math.hypot(dx / (reachX + r * 0.85), dy / (h * 1.05));
     if (envDist > 1.02) continue;
     const falloff = (1 - clamp01(envDist)) ** 1.35;
@@ -222,7 +218,6 @@ function buildCornerZone(
   }
 
   // 3. Razor-thin, straight criss-crossing crystalline ice needles rooted on the rim
-  //    (matching Antigravity's intersecting geometric frost shards + delicate micro-barbs)
   const addNeedle = (
     x0: number,
     y0: number,
@@ -272,8 +267,6 @@ function buildCornerZone(
     });
   };
 
-  // Layer A: Long, gossamer criss-crossing crystal shafts along the top edge & right curve
-  // Alternating left-leaning and right-leaning slants create Antigravity's crystalline lattice web!
   let s = minS * 0.88;
   let parity = 0;
   while (s < maxS * 0.94) {
@@ -283,12 +276,10 @@ function buildCornerZone(
       const pt = sampleRim(w, h, r, s, flip, 0);
       const onArc = s < 0;
 
-      // Criss-crossing crystalline angles (~±22-48deg off inward normal)
       const slantSign = parity % 2 === 0 ? 1 : -1;
       const slant = slantSign * (0.32 + rand() * 0.46) + (rand() - 0.5) * 0.12;
       const angle = pt.inward + slant;
 
-      // Longer delicate shafts near the corner, gently shorter as they trail along the edge
       const len = onArc
         ? 14 + rand() * 26 * (0.35 + 0.65 * proximity)
         : 10 + rand() * 22 * (0.28 + 0.72 * proximity);
@@ -313,7 +304,6 @@ function buildCornerZone(
     s += s < 0 ? 4.8 + rand() * 4.4 : 7.5 + rand() * 7.5;
   }
 
-  // Layer B: Extra dense intersecting micro-lattice right inside the top-right / bottom-left corner cap
   for (let i = 0; i < 16; i++) {
     const u = rand();
     const cs = lerp(minS * 0.72, Math.min(maxS * 0.42, 46), u);
@@ -353,11 +343,9 @@ function buildFrostScene(w: number, h: number, radius: number): FrostScene {
   };
 
   const compact = w < 460;
-  // Wide, airy Antigravity-style corner reach scaled cleanly for desktop & mobile pills
   const reachTR = Math.min(compact ? 118 : 228, w * 0.36);
   const reachBL = Math.min(compact ? 82 : 148, w * 0.24);
 
-  // Top-right primary corner (richer, wider — mirrors Antigravity's top-right focus)
   buildCornerZone(scene, {
     seed: 24122026,
     flip: false,
@@ -367,7 +355,6 @@ function buildFrostScene(w: number, h: number, radius: number): FrostScene {
     delayOffset: 0,
   });
 
-  // Bottom-left secondary corner (lighter diagonal balance, clears the top-left Santa hat)
   buildCornerZone(scene, {
     seed: 12252026,
     flip: true,
@@ -512,7 +499,6 @@ function renderFrost(
     ctx.lineTo(curX, curY);
     ctx.stroke();
 
-    // Sprout tiny crystalline micro-barbs as the needle tip grows past them
     if (n.barbs.length > 0) {
       ctx.lineWidth = Math.max(0.32, n.width * 0.65);
       for (let b = 0; b < n.barbs.length; b++) {
