@@ -1,5 +1,6 @@
 import Container from "@/component/container";
 import { HomeSnowfall } from "@/components/home-snowfall";
+import { isWinterSeasonActive } from "@/config/seasonal";
 import { siteConfig } from "@/config/site";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Blog from "@/sections/blog";
@@ -20,9 +21,11 @@ const personJsonLd = {
 };
 
 export default function Home() {
+  const winterActive = isWinterSeasonActive();
+
   return (
     <main id="main-content" className="relative z-10 overflow-x-clip">
-      <HomeSnowfall />
+      {winterActive && <HomeSnowfall />}
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD structured data

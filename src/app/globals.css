@@ -614,10 +614,6 @@ body:has(main :focus-visible, [aria-modal="true"])::after {
   .portfolio-link:hover {
     transform: translateY(-1px);
   }
-
-  .site-brand-mark:hover {
-    transform: translateY(-1px);
-  }
 }
 
 .portfolio-link:active,

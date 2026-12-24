@@ -1,6 +1,14 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef } from "react";
+import { useLiquidGlass } from "@vepando/liquid-glass-react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { isWinterSeasonActive } from "@/config/seasonal";
 import { cn } from "@/utils/cn";
 import styles from "./link-tooltip-group.module.css";
 
@@ -26,6 +34,40 @@ export function LinkTooltipGroup({
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   const hoveredLink = useRef<HTMLAnchorElement>(null);
+  const [isLowEnd, setIsLowEnd] = useState(false);
+  const winterActive = isWinterSeasonActive();
+
+  useEffect(() => {
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowCores =
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 4;
+    if (conn?.saveData || (coarse && lowCores)) {
+      setIsLowEnd(true);
+    }
+  }, []);
+
+  const useGlass = winterActive && !isLowEnd;
+
+  const glass = useLiquidGlass({
+    variant: useGlass ? "clear" : "identity",
+    radius: 8,
+    blur: 6,
+    tint: "rgba(28, 27, 26, 0.42)",
+    specular: 0.16,
+    dispersion: 0,
+  });
+
+  const setTooltipElement = useCallback(
+    (element: HTMLSpanElement | null) => {
+      tooltipRef.current = element;
+      glass.ref(element);
+    },
+    [glass.ref],
+  );
 
   function hideTooltip() {
     tooltipRef.current?.removeAttribute("data-show");
@@ -114,8 +156,23 @@ export function LinkTooltipGroup({
       }}
     >
       {children}
-      <span ref={tooltipRef} className={styles.tooltip} aria-hidden="true">
-        <span ref={textRef} className={styles.text} />
+      <span
+        ref={setTooltipElement}
+        data-theme={winterActive ? "dark" : undefined}
+        style={useGlass ? glass.rootProps.style : undefined}
+        className={cn(
+          useGlass && glass.rootProps.className,
+          styles.tooltip,
+          winterActive && styles.tooltipGlass,
+          winterActive && isLowEnd && styles.tooltipGlassFallback,
+        )}
+        aria-hidden="true"
+      >
+        {useGlass ? (
+          glass.wrap(<span ref={textRef} className={styles.text} />)
+        ) : (
+          <span ref={textRef} className={styles.text} />
+        )}
       </span>
     </nav>
   );
