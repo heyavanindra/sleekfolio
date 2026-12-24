@@ -23,24 +23,43 @@ const SNOW_STYLE: CSSProperties = {
 
 export function HomeSnowfall() {
   const shouldReduceMotion = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(false);
+  const [snowflakeCount, setSnowflakeCount] = useState<number | null>(null);
 
   useEffect(() => {
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (conn?.saveData) {
+      setSnowflakeCount(0);
+      return;
+    }
+
     const mediaQuery = window.matchMedia("(max-width: 639px)");
-    const update = () => setIsMobile(mediaQuery.matches);
+    const lowCores =
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 4;
+
+    const update = () => {
+      if (mediaQuery.matches) {
+        setSnowflakeCount(lowCores ? 14 : 28);
+      } else {
+        setSnowflakeCount(lowCores ? 40 : 65);
+      }
+    };
+
     update();
     mediaQuery.addEventListener("change", update);
     return () => mediaQuery.removeEventListener("change", update);
   }, []);
 
-  if (shouldReduceMotion) {
+  if (shouldReduceMotion || !snowflakeCount) {
     return null;
   }
 
   return (
     <Snowfall
       color={SNOW_COLOR}
-      snowflakeCount={isMobile ? 28 : 65}
+      snowflakeCount={snowflakeCount}
       radius={SNOW_RADIUS}
       speed={SNOW_SPEED}
       wind={SNOW_WIND}

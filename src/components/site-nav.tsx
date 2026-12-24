@@ -57,6 +57,7 @@ export function SiteNav() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState<ActiveHash>("");
+  const [isLowEnd, setIsLowEnd] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const router = useTransitionRouter();
@@ -65,12 +66,28 @@ export function SiteNav() {
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const navTimerRef = useRef<number | null>(null);
   const scrollLockUntilRef = useRef<number>(0);
+  const lastScrollCheckRef = useRef<number>(0);
+
+  useEffect(() => {
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowCores =
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 4;
+    if (conn?.saveData || (coarse && lowCores)) {
+      setIsLowEnd(true);
+    }
+  }, []);
 
   const glass = useLiquidGlass({
-    variant: "clear",
+    variant: isLowEnd ? "identity" : "clear",
     radius: 999,
+    tint: "rgba(24, 23, 22, 0.32)",
     blur: 3.5,
     specular: 0.15,
+    dispersion: 0,
   });
 
   const setNavElement = useCallback(
@@ -250,7 +267,13 @@ export function SiteNav() {
   }, [clearNavTimer, closeMenu, computeHashFromScroll, pathname, scrollY]);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (pathname === "/" && performance.now() >= scrollLockUntilRef.current) {
+    const now = performance.now();
+    if (
+      pathname === "/" &&
+      now >= scrollLockUntilRef.current &&
+      now - lastScrollCheckRef.current >= 80
+    ) {
+      lastScrollCheckRef.current = now;
       setActiveHash(computeHashFromScroll(latest));
     }
   });
@@ -298,7 +321,9 @@ export function SiteNav() {
             ref={setNavElement}
             {...glass.rootProps}
             data-theme="dark"
-            className={`${glass.rootProps.className} pointer-events-auto relative mx-auto h-12 w-full max-w-[42rem] rounded-full`}
+            className={`${glass.rootProps.className} pointer-events-auto relative mx-auto h-12 w-full max-w-[42rem] rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] ${
+              isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
+            }`}
           >
             {glass.wrap(
               <div className="relative flex h-full w-full items-center justify-between pr-1.5 pl-[18px] sm:pr-2">

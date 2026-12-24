@@ -29,6 +29,7 @@ interface FrostDust {
   y: number;
   size: number;
   alpha: number;
+  bucket: 0 | 1 | 2;
   tStart: number;
   bright: boolean;
 }
@@ -43,16 +44,6 @@ interface HazeAnchor {
   tEnd: number;
 }
 
-interface RimArc {
-  flip: boolean;
-  nucleationS: number;
-  minS: number;
-  maxS: number;
-  strength: number;
-  tStart: number;
-  tEnd: number;
-}
-
 interface FrostScene {
   w: number;
   h: number;
@@ -60,7 +51,6 @@ interface FrostScene {
   needles: IceNeedle[];
   dust: FrostDust[];
   hazes: HazeAnchor[];
-  rimArcs: RimArc[];
 }
 
 function createRng(seed: number) {
@@ -156,16 +146,6 @@ function buildCornerZone(
   const mapPoint = (x: number, y: number) =>
     flip ? { x: w - x, y: h - y } : { x, y };
 
-  scene.rimArcs.push({
-    flip,
-    nucleationS,
-    minS,
-    maxS,
-    strength,
-    tStart: delayOffset,
-    tEnd: Math.min(1, delayOffset + 0.78),
-  });
-
   // 1. Wide, silky, low-opacity cool slate-ice corner haze
   const cornerPt = mapPoint(w - r * 0.25, r * 0.28);
   scene.hazes.push({
@@ -205,13 +185,17 @@ function buildCornerZone(
     const bright = rand() < 0.14 && falloff > 0.28;
     const t0 = clamp01(delayOffset + envDist * 0.66 + rand() * 0.08);
 
+    const alpha = bright
+      ? (0.42 + rand() * 0.34) * falloff * strength
+      : (0.12 + rand() * 0.32) * falloff * strength;
+    const bucket: 0 | 1 | 2 = bright ? 2 : alpha > 0.22 ? 1 : 0;
+
     scene.dust.push({
       x: pt.x,
       y: pt.y,
       size: bright ? 0.85 + rand() * 0.4 : 0.45 + rand() * 0.55,
-      alpha: bright
-        ? (0.42 + rand() * 0.34) * falloff * strength
-        : (0.12 + rand() * 0.32) * falloff * strength,
+      alpha,
+      bucket,
       tStart: t0,
       bright,
     });
@@ -339,7 +323,6 @@ function buildFrostScene(w: number, h: number, radius: number): FrostScene {
     needles: [],
     dust: [],
     hazes: [],
-    rimArcs: [],
   };
 
   const compact = w < 460;
@@ -367,51 +350,11 @@ function buildFrostScene(w: number, h: number, radius: number): FrostScene {
   return scene;
 }
 
-/**
- * Strokes ONLY the active frosted portion of the pill's 1px border — crisp glass rim, zero halo bleed.
- */
-function strokeCrispRim(
-  ctx: CanvasRenderingContext2D,
-  scene: FrostScene,
-  arc: RimArc,
-  progress: number,
-) {
-  if (progress <= arc.tStart) return;
-  const local = easeOutCubic(
-    clamp01((progress - arc.tStart) / Math.max(0.01, arc.tEnd - arc.tStart)),
-  );
-  if (local <= 0.01) return;
-
-  const { w, h, r } = scene;
-  const curMin = lerp(arc.nucleationS, arc.minS, local);
-  const curMax = lerp(arc.nucleationS, arc.maxS, local);
-  const halfLeft = Math.max(1, Math.abs(curMin - arc.nucleationS));
-  const halfRight = Math.max(1, Math.abs(curMax - arc.nucleationS));
-
-  const step = 3;
-  ctx.lineCap = "round";
-  ctx.lineWidth = 1;
-
-  let prev = sampleRim(w, h, r, curMin, arc.flip, 0.5);
-  for (let s = curMin + step; s <= curMax + step * 0.5; s += step) {
-    const clampedS = Math.min(s, curMax);
-    const curr = sampleRim(w, h, r, clampedS, arc.flip, 0.5);
-    const midS = clampedS - step * 0.5;
-    const span = midS < arc.nucleationS ? halfLeft : halfRight;
-    const nd = clamp01(Math.abs(midS - arc.nucleationS) / span);
-    const falloff = (1 - nd) ** 1.45;
-    const alpha = 0.44 * arc.strength * falloff * (0.4 + 0.6 * local);
-
-    if (alpha > 0.005) {
-      ctx.strokeStyle = `rgba(216, 232, 248, ${alpha})`;
-      ctx.beginPath();
-      ctx.moveTo(prev.x, prev.y);
-      ctx.lineTo(curr.x, curr.y);
-      ctx.stroke();
-    }
-    prev = curr;
-  }
-}
+const DUST_BUCKET_STYLES = [
+  "rgba(208, 224, 244, 0.16)",
+  "rgba(208, 224, 244, 0.32)",
+  "rgba(236, 245, 255, 0.58)",
+] as const;
 
 function renderFrost(
   ctx: CanvasRenderingContext2D,
@@ -419,7 +362,7 @@ function renderFrost(
   progress: number,
   dpr: number,
 ) {
-  const { w, h, r, needles, dust, hazes, rimArcs } = scene;
+  const { w, h, r, needles, dust, hazes } = scene;
   const p = clamp01(progress);
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -457,14 +400,28 @@ function renderFrost(
     ctx.restore();
   }
 
-  // 2. Crisp, starry frost dust scattered across the corner mist
+  // 2. Crisp, starry frost dust — settled specks batched into 3 single-fill paths,
+  //    only active frontier specks drawn individually while fading in.
+  for (let bucket = 0; bucket < 3; bucket++) {
+    ctx.fillStyle = DUST_BUCKET_STYLES[bucket];
+    ctx.beginPath();
+    let hasSettled = false;
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i];
+      if (d.bucket !== bucket || p < d.tStart + 0.16) continue;
+      ctx.moveTo(d.x + d.size, d.y);
+      ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+      hasSettled = true;
+    }
+    if (hasSettled) ctx.fill();
+  }
+
   for (let i = 0; i < dust.length; i++) {
     const d = dust[i];
-    if (p <= d.tStart) continue;
+    if (p <= d.tStart || p >= d.tStart + 0.16) continue;
     const elapsed = clamp01((p - d.tStart) / 0.16);
     const eased = easeOutCubic(elapsed);
-    const shimmer =
-      d.bright && elapsed < 1 ? Math.sin(elapsed * Math.PI) * 0.22 : 0;
+    const shimmer = d.bright ? Math.sin(elapsed * Math.PI) * 0.22 : 0;
     const alpha = Math.min(0.85, d.alpha * eased + shimmer);
 
     ctx.fillStyle = d.bright
@@ -475,7 +432,7 @@ function renderFrost(
     ctx.fill();
   }
 
-  // 3. Straight, razor-thin intersecting crystalline needles & micro-barbs
+  // 3. Straight, razor-thin intersecting crystalline needles & batched micro-barbs
   ctx.lineCap = "round";
   for (let i = 0; i < needles.length; i++) {
     const n = needles[i];
@@ -501,27 +458,24 @@ function renderFrost(
 
     if (n.barbs.length > 0) {
       ctx.lineWidth = Math.max(0.32, n.width * 0.65);
+      ctx.strokeStyle = `rgba(216, 232, 248, ${baseAlpha * 0.46})`;
+      ctx.beginPath();
+      let hasBarbs = false;
       for (let b = 0; b < n.barbs.length; b++) {
         const barb = n.barbs[b];
         if (u <= barb.t) continue;
         const bu = easeOutCubic(clamp01((u - barb.t) / 0.22));
         const bx = lerp(n.x0, n.x1, barb.t);
         const by = lerp(n.y0, n.y1, barb.t);
-        const ex = bx + Math.cos(barb.angle) * barb.len * bu;
-        const ey = by + Math.sin(barb.angle) * barb.len * bu;
-
-        ctx.strokeStyle = `rgba(216, 232, 248, ${baseAlpha * barb.alphaFactor * bu})`;
-        ctx.beginPath();
         ctx.moveTo(bx, by);
-        ctx.lineTo(ex, ey);
-        ctx.stroke();
+        ctx.lineTo(
+          bx + Math.cos(barb.angle) * barb.len * bu,
+          by + Math.sin(barb.angle) * barb.len * bu,
+        );
+        hasBarbs = true;
       }
+      if (hasBarbs) ctx.stroke();
     }
-  }
-
-  // 4. Razor-crisp 1px frosted border rim strictly along the frosted corners
-  for (let i = 0; i < rimArcs.length; i++) {
-    strokeCrispRim(ctx, scene, rimArcs[i], p);
   }
 
   ctx.restore();
@@ -538,11 +492,20 @@ export function Frost({ radius = 999 }: { radius?: number }) {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowEnd =
+      Boolean(conn?.saveData) ||
+      (coarse &&
+        typeof navigator.hardwareConcurrency === "number" &&
+        navigator.hardwareConcurrency <= 4);
 
     let rafId = 0;
     let scene: FrostScene | null = null;
     let startTime: number | null = null;
-    let completed = prefersReducedMotion;
+    let completed = prefersReducedMotion || lowEnd;
 
     const paint = (progress: number) => {
       if (!scene) return;
