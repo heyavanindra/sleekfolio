@@ -8,7 +8,6 @@ import {
   type Variants,
 } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isWinterSeasonActive } from "@/config/seasonal";
 
 const roleHoldMs = 3800;
 const roleEntranceDelay = 0.16;
@@ -50,7 +49,6 @@ type HeroRoleProps = {
 export function HeroRole({ roles }: HeroRoleProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isLowEnd, setIsLowEnd] = useState(false);
-  const winterActive = isWinterSeasonActive();
   const reduceMotion = useReducedMotion();
   const badgeRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
@@ -70,7 +68,7 @@ export function HeroRole({ roles }: HeroRoleProps) {
     }
   }, []);
 
-  const useGlass = winterActive && !isLowEnd;
+  const useGlass = !isLowEnd;
 
   const glass = useLiquidGlass({
     variant: useGlass ? "clear" : "identity",
@@ -142,17 +140,13 @@ export function HeroRole({ roles }: HeroRoleProps) {
       <span className="sr-only">{primaryRole}</span>
       <span
         ref={useGlass ? setBadgeElement : badgeRef}
-        data-theme={winterActive ? "dark" : undefined}
+        data-theme="dark"
         style={useGlass ? glass.rootProps.style : undefined}
         aria-hidden="true"
         className={`relative inline-flex max-w-full overflow-hidden rounded-lg align-top transition-[width] delay-50 duration-400 ease-out motion-reduce:transition-none ${
-          winterActive
-            ? `shadow-[0_4px_16px_-4px_rgba(0,0,0,0.75),inset_0_0_0_1px_rgba(255,255,255,0.09)] ${
-                useGlass
-                  ? glass.rootProps.className
-                  : "bg-[#1b1a18]/85 backdrop-blur-md"
-              }`
-            : "bg-white/[0.045] shadow-[0_2px_3px_rgb(0_0_0/0.45),0_6px_12px_-3px_rgb(0_0_0/0.65)]"
+          useGlass
+            ? glass.rootProps.className
+            : "bg-[#1b1a18]/85 backdrop-blur-md"
         }`}
       >
         {useGlass

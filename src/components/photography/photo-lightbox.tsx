@@ -3,7 +3,6 @@
 import { LiquidGlass } from "@vepando/liquid-glass-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isWinterSeasonActive } from "@/config/seasonal";
 import type { Photograph } from "@/types/photography";
 
 interface PhotoLightboxProps {
@@ -22,7 +21,6 @@ export function PhotoLightbox({
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const [isLowEnd, setIsLowEnd] = useState(false);
-  const winterActive = isWinterSeasonActive();
 
   useEffect(() => {
     const conn = (
@@ -121,39 +119,22 @@ export function PhotoLightbox({
     >
       {/* Top Bar: Close button & Counter */}
       <div className="flex h-16 w-full items-center justify-between px-6 sm:px-10">
-        {winterActive ? (
-          <LiquidGlass
-            render={<button type="button" onClick={onClose} />}
-            data-theme="dark"
-            variant={isLowEnd ? "identity" : "clear"}
-            radius={999}
-            blur={4}
-            tint="rgba(24, 23, 22, 0.38)"
-            specular={0.18}
-            dispersion={0}
-            interactive
-            aria-label="Close viewer (Escape)"
-            className={`group flex min-h-[40px] cursor-pointer items-center rounded-full px-4 text-xs text-secondary shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
-              isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="text-sm select-none transition-transform duration-150 motion-safe:group-hover:-translate-x-0.5"
-              >
-                ←
-              </span>
-              <span>Close</span>
-            </span>
-          </LiquidGlass>
-        ) : (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close viewer (Escape)"
-            className="group flex min-h-[44px] items-center gap-2 text-xs text-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
-          >
+        <LiquidGlass
+          render={<button type="button" onClick={onClose} />}
+          data-theme="dark"
+          variant={isLowEnd ? "identity" : "clear"}
+          radius={999}
+          blur={4}
+          tint="rgba(24, 23, 22, 0.38)"
+          specular={0.18}
+          dispersion={0}
+          interactive
+          aria-label="Close viewer (Escape)"
+          className={`group flex min-h-[40px] cursor-pointer items-center rounded-full px-4 text-xs text-secondary shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
+            isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
+          }`}
+        >
+          <span className="flex items-center gap-2">
             <span
               aria-hidden="true"
               className="text-sm select-none transition-transform duration-150 motion-safe:group-hover:-translate-x-0.5"
@@ -161,8 +142,8 @@ export function PhotoLightbox({
               ←
             </span>
             <span>Close</span>
-          </button>
-        )}
+          </span>
+        </LiquidGlass>
 
         <span className="text-xs text-secondary/80 tabular-nums">
           {formattedIndex}
@@ -172,41 +153,28 @@ export function PhotoLightbox({
       {/* Main Image Stage */}
       <div className="relative flex flex-1 items-center justify-center px-4 sm:px-16">
         {/* Previous Button */}
-        {winterActive ? (
-          <LiquidGlass
-            render={<button type="button" onClick={handlePrev} />}
-            data-theme="dark"
-            variant={isLowEnd ? "identity" : "clear"}
-            radius={999}
-            blur={4}
-            tint="rgba(24, 23, 22, 0.38)"
-            specular={0.2}
-            dispersion={0}
-            interactive
-            aria-label="Previous photograph (Arrow Left)"
-            className={`absolute left-2 sm:left-6 z-10 flex size-12 cursor-pointer items-center justify-center rounded-full text-secondary/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
-              isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
-            }`}
+        <LiquidGlass
+          render={<button type="button" onClick={handlePrev} />}
+          data-theme="dark"
+          variant={isLowEnd ? "identity" : "clear"}
+          radius={999}
+          blur={4}
+          tint="rgba(24, 23, 22, 0.38)"
+          specular={0.2}
+          dispersion={0}
+          interactive
+          aria-label="Previous photograph (Arrow Left)"
+          className={`absolute left-2 sm:left-6 z-10 flex size-12 cursor-pointer items-center justify-center rounded-full text-secondary/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
+            isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
+          }`}
+        >
+          <span
+            className="flex h-full w-full items-center justify-center text-2xl select-none"
+            aria-hidden="true"
           >
-            <span
-              className="flex h-full w-full items-center justify-center text-2xl select-none"
-              aria-hidden="true"
-            >
-              ‹
-            </span>
-          </LiquidGlass>
-        ) : (
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous photograph (Arrow Left)"
-            className="absolute left-2 sm:left-6 z-10 flex size-12 items-center justify-center rounded-full text-secondary/60 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            <span className="text-2xl select-none" aria-hidden="true">
-              ‹
-            </span>
-          </button>
-        )}
+            ‹
+          </span>
+        </LiquidGlass>
 
         {/* The Photograph */}
         <div
@@ -225,41 +193,28 @@ export function PhotoLightbox({
         </div>
 
         {/* Next Button */}
-        {winterActive ? (
-          <LiquidGlass
-            render={<button type="button" onClick={handleNext} />}
-            data-theme="dark"
-            variant={isLowEnd ? "identity" : "clear"}
-            radius={999}
-            blur={4}
-            tint="rgba(24, 23, 22, 0.38)"
-            specular={0.2}
-            dispersion={0}
-            interactive
-            aria-label="Next photograph (Arrow Right)"
-            className={`absolute right-2 sm:right-6 z-10 flex size-12 cursor-pointer items-center justify-center rounded-full text-secondary/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
-              isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
-            }`}
+        <LiquidGlass
+          render={<button type="button" onClick={handleNext} />}
+          data-theme="dark"
+          variant={isLowEnd ? "identity" : "clear"}
+          radius={999}
+          blur={4}
+          tint="rgba(24, 23, 22, 0.38)"
+          specular={0.2}
+          dispersion={0}
+          interactive
+          aria-label="Next photograph (Arrow Right)"
+          className={`absolute right-2 sm:right-6 z-10 flex size-12 cursor-pointer items-center justify-center rounded-full text-secondary/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent ${
+            isLowEnd ? "bg-[#141312]/80 backdrop-blur-md" : ""
+          }`}
+        >
+          <span
+            className="flex h-full w-full items-center justify-center text-2xl select-none"
+            aria-hidden="true"
           >
-            <span
-              className="flex h-full w-full items-center justify-center text-2xl select-none"
-              aria-hidden="true"
-            >
-              ›
-            </span>
-          </LiquidGlass>
-        ) : (
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next photograph (Arrow Right)"
-            className="absolute right-2 sm:right-6 z-10 flex size-12 items-center justify-center rounded-full text-secondary/60 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            <span className="text-2xl select-none" aria-hidden="true">
-              ›
-            </span>
-          </button>
-        )}
+            ›
+          </span>
+        </LiquidGlass>
       </div>
 
       {/* Bottom Caption Bar */}

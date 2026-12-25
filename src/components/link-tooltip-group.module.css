@@ -12,12 +12,11 @@
   width: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: #222222;
+  background: transparent;
   color: #f0f0f0;
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 6%),
-    0 2px 6px rgb(0 0 0 / 5%),
-    0 4px 42px rgb(0 0 0 / 6%);
+    0 8px 24px -4px rgb(0 0 0 / 55%),
+    inset 0 0 0 1px rgb(255 255 255 / 10%);
   font-size: 0.75rem;
   line-height: 1rem;
   opacity: 0;
@@ -39,13 +38,6 @@
     scale 150ms ease-out 80ms,
     translate var(--tooltip-move),
     width var(--tooltip-move);
-}
-
-.tooltipGlass {
-  background: transparent;
-  box-shadow:
-    0 8px 24px -4px rgb(0 0 0 / 55%),
-    inset 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
 .tooltipGlassFallback {

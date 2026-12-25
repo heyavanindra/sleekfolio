@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { CompanyLogos } from "@/components/company-logos";
 import { ProjectTechAvatarGroup } from "@/components/project-tech-avatar-group";
-import { experienceConfig, isWinterSeasonActive } from "@/config";
+import { experienceConfig } from "@/config";
 import { playClickSound } from "@/lib/sound";
 
 export default function Experience() {
@@ -164,7 +164,6 @@ export default function Experience() {
 
 function ExperienceChevron() {
   const [isLowEnd, setIsLowEnd] = useState(false);
-  const winterActive = isWinterSeasonActive();
 
   useEffect(() => {
     const conn = (
@@ -179,7 +178,7 @@ function ExperienceChevron() {
     }
   }, []);
 
-  const useGlass = winterActive && !isLowEnd;
+  const useGlass = !isLowEnd;
 
   const glass = useLiquidGlass({
     variant: useGlass ? "clear" : "identity",
@@ -205,34 +204,25 @@ function ExperienceChevron() {
     </svg>
   );
 
-  if (winterActive) {
-    return (
-      <span
-        ref={useGlass ? glass.ref : undefined}
-        data-theme="dark"
-        style={useGlass ? glass.rootProps.style : undefined}
-        aria-hidden="true"
-        className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-secondary shadow-[0_4px_16px_-4px_rgba(0,0,0,0.75),inset_0_0_0_1px_rgba(255,255,255,0.09)] transition-colors duration-150 ${
-          useGlass
-            ? glass.rootProps.className
-            : "bg-[#1b1a18]/85 backdrop-blur-md"
-        }`}
-      >
-        {useGlass
-          ? glass.wrap(
-              <span className="flex h-full w-full items-center justify-center">
-                {chevron}
-              </span>,
-            )
-          : chevron}
-      </span>
-    );
-  }
-
   return (
-    <span className="experience-keycap" aria-hidden="true">
-      <span className="experience-keycap-base corner-squircle" />
-      <span className="experience-keycap-cap corner-squircle">{chevron}</span>
+    <span
+      ref={useGlass ? glass.ref : undefined}
+      data-theme="dark"
+      style={useGlass ? glass.rootProps.style : undefined}
+      aria-hidden="true"
+      className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-secondary transition-colors duration-150 ${
+        useGlass
+          ? glass.rootProps.className
+          : "bg-[#1b1a18]/85 backdrop-blur-md"
+      }`}
+    >
+      {useGlass
+        ? glass.wrap(
+            <span className="flex h-full w-full items-center justify-center">
+              {chevron}
+            </span>,
+          )
+        : chevron}
     </span>
   );
 }

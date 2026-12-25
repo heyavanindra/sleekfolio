@@ -16,7 +16,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Container from "@/component/container";
 import { SantaHat } from "@/components/santa-hat";
 import { SiteLogo } from "@/components/site-logo";
-import { isWinterSeasonActive } from "@/config/seasonal";
 import { Frost } from "./frost";
 
 const navItems = [
@@ -59,7 +58,6 @@ export function SiteNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState<ActiveHash>("");
   const [isLowEnd, setIsLowEnd] = useState(false);
-  const winterActive = isWinterSeasonActive();
   const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const router = useTransitionRouter();
@@ -84,7 +82,7 @@ export function SiteNav() {
     }
   }, []);
 
-  const useGlass = winterActive && !isLowEnd;
+  const useGlass = !isLowEnd;
 
   const glass = useLiquidGlass({
     variant: useGlass ? "clear" : "identity",
@@ -333,19 +331,13 @@ export function SiteNav() {
               ref={setNavElement}
               {...glass.rootProps}
               data-theme="dark"
-              className={`${glass.rootProps.className} relative h-12 w-full rounded-full ${
-                winterActive
-                  ? isLowEnd
-                    ? "bg-[#141312]/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] backdrop-blur-md"
-                    : "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                  : "bg-[#141312] shadow-[0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14]"
+              className={`${glass.rootProps.className} relative h-12 w-full rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]${
+                isLowEnd ? " bg-[#141312]/80 backdrop-blur-md" : ""
               }`}
             >
               {glass.wrap(
                 <div className="relative flex h-full w-full items-center justify-between pr-1.5 pl-[18px] sm:pr-2">
-                  {winterActive && (
-                    <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-20 w-[34px] -rotate-[30deg] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] select-none" />
-                  )}
+                  <SantaHat className="pointer-events-none absolute -top-[14.5px] -left-[10.6px] z-20 w-[34px] -rotate-[30deg] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] select-none" />
                   <Link
                     href="/"
                     aria-label="Avanindra Tiwari home"
@@ -455,151 +447,64 @@ export function SiteNav() {
                   </button>
                 </div>,
               )}
-              {winterActive && <Frost />}
+              <Frost />
             </nav>
 
             {/* Mobile dropdown menu — rendered as a sibling of <nav> so Liquid Glass can refract the page behind it */}
             <AnimatePresence>
-              {isMenuOpen &&
-                (winterActive ? (
-                  <MobileGlassDropdown
-                    key="mobile-nav-glass"
-                    isLowEnd={isLowEnd}
-                    shouldReduceMotion={shouldReduceMotion}
-                  >
-                    <div className="flex flex-col gap-0.5">
-                      {navItems.map((item, index) => {
-                        const isActive = isItemActive(item.href);
-                        const ariaCurrent = isActive
-                          ? item.href.startsWith("/#")
-                            ? "location"
-                            : "page"
-                          : undefined;
+              {isMenuOpen && (
+                <MobileGlassDropdown
+                  key="mobile-nav-glass"
+                  isLowEnd={isLowEnd}
+                  shouldReduceMotion={shouldReduceMotion}
+                >
+                  <div className="flex flex-col gap-0.5">
+                    {navItems.map((item, index) => {
+                      const isActive = isItemActive(item.href);
+                      const ariaCurrent = isActive
+                        ? item.href.startsWith("/#")
+                          ? "location"
+                          : "page"
+                        : undefined;
 
-                        return (
-                          <motion.div
-                            key={item.href}
-                            initial={
-                              shouldReduceMotion ? false : { opacity: 0, y: -4 }
-                            }
-                            animate={{
-                              opacity: 1,
-                              y: 0,
-                              transition: shouldReduceMotion
-                                ? { duration: 0 }
-                                : {
-                                    duration: 0.2,
-                                    delay: 0.03 + index * 0.03,
-                                    ease: NAV_EASE,
-                                  },
-                            }}
-                          >
-                            <Link
-                              href={item.href}
-                              aria-current={ariaCurrent}
-                              onClick={(event) =>
-                                handleMobileLinkClick(event, item.href)
-                              }
-                              className={`focus-visible:ring-accent flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 outline-none select-none hover:bg-white/[0.07] focus-visible:ring-2 active:scale-[0.98] active:bg-white/[0.1] ${
-                                isActive
-                                  ? "text-foreground"
-                                  : "text-secondary hover:text-foreground"
-                              }`}
-                            >
-                              <span>{item.label}</span>
-                            </Link>
-                          </motion.div>
-                        );
-                      })}
-                    </div>
-                  </MobileGlassDropdown>
-                ) : (
-                  <motion.div
-                    key="mobile-nav-solid"
-                    id="mobile-site-nav-menu"
-                    initial={
-                      shouldReduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.95, y: -6 }
-                    }
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      y: 0,
-                      transition: shouldReduceMotion
-                        ? { duration: 0.12, ease: "easeOut" }
-                        : {
-                            duration: 0.24,
-                            ease: NAV_EASE,
-                            opacity: { duration: 0.18, ease: OPACITY_EASE },
-                          },
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? {
-                            opacity: 0,
-                            transition: { duration: 0.12, ease: "easeOut" },
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={
+                            shouldReduceMotion ? false : { opacity: 0, y: -4 }
                           }
-                        : {
-                            opacity: 0,
-                            scale: 0.95,
-                            y: -6,
-                            transition: {
-                              duration: MENU_EXIT_MS / 1000,
-                              ease: NAV_EASE,
-                              opacity: { duration: 0.2, ease: OPACITY_EASE },
-                            },
-                          }
-                    }
-                    className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 origin-top-right rounded-2xl bg-[#141312] p-1.5 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.75),0_4px_12px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-1px_0_rgba(0,0,0,0.4)] sm:hidden"
-                  >
-                    <div className="flex flex-col gap-0.5">
-                      {navItems.map((item, index) => {
-                        const isActive = isItemActive(item.href);
-                        const ariaCurrent = isActive
-                          ? item.href.startsWith("/#")
-                            ? "location"
-                            : "page"
-                          : undefined;
-
-                        return (
-                          <motion.div
-                            key={item.href}
-                            initial={
-                              shouldReduceMotion ? false : { opacity: 0, y: -4 }
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: shouldReduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: 0.2,
+                                  delay: 0.03 + index * 0.03,
+                                  ease: NAV_EASE,
+                                },
+                          }}
+                        >
+                          <Link
+                            href={item.href}
+                            aria-current={ariaCurrent}
+                            onClick={(event) =>
+                              handleMobileLinkClick(event, item.href)
                             }
-                            animate={{
-                              opacity: 1,
-                              y: 0,
-                              transition: shouldReduceMotion
-                                ? { duration: 0 }
-                                : {
-                                    duration: 0.2,
-                                    delay: 0.03 + index * 0.03,
-                                    ease: NAV_EASE,
-                                  },
-                            }}
+                            className={`focus-visible:ring-accent flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 outline-none select-none hover:bg-white/[0.07] focus-visible:ring-2 active:scale-[0.98] active:bg-white/[0.1] ${
+                              isActive
+                                ? "text-foreground"
+                                : "text-secondary hover:text-foreground"
+                            }`}
                           >
-                            <Link
-                              href={item.href}
-                              aria-current={ariaCurrent}
-                              onClick={(event) =>
-                                handleMobileLinkClick(event, item.href)
-                              }
-                              className={`focus-visible:ring-accent flex h-11 touch-manipulation items-center rounded-xl px-3.5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 outline-none select-none hover:bg-white/[0.07] focus-visible:ring-2 active:scale-[0.98] active:bg-white/[0.1] ${
-                                isActive
-                                  ? "text-foreground"
-                                  : "text-secondary hover:text-foreground"
-                              }`}
-                            >
-                              <span>{item.label}</span>
-                            </Link>
-                          </motion.div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                ))}
+                            <span>{item.label}</span>
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </MobileGlassDropdown>
+              )}
             </AnimatePresence>
           </div>
         </Container>

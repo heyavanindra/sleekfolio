@@ -8,7 +8,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { isWinterSeasonActive } from "@/config/seasonal";
 import { cn } from "@/utils/cn";
 import styles from "./link-tooltip-group.module.css";
 
@@ -35,7 +34,6 @@ export function LinkTooltipGroup({
   const textRef = useRef<HTMLSpanElement>(null);
   const hoveredLink = useRef<HTMLAnchorElement>(null);
   const [isLowEnd, setIsLowEnd] = useState(false);
-  const winterActive = isWinterSeasonActive();
 
   useEffect(() => {
     const conn = (
@@ -50,7 +48,7 @@ export function LinkTooltipGroup({
     }
   }, []);
 
-  const useGlass = winterActive && !isLowEnd;
+  const useGlass = !isLowEnd;
 
   const glass = useLiquidGlass({
     variant: useGlass ? "clear" : "identity",
@@ -158,13 +156,12 @@ export function LinkTooltipGroup({
       {children}
       <span
         ref={setTooltipElement}
-        data-theme={winterActive ? "dark" : undefined}
+        data-theme="dark"
         style={useGlass ? glass.rootProps.style : undefined}
         className={cn(
           useGlass && glass.rootProps.className,
           styles.tooltip,
-          winterActive && styles.tooltipGlass,
-          winterActive && isLowEnd && styles.tooltipGlassFallback,
+          isLowEnd && styles.tooltipGlassFallback,
         )}
         aria-hidden="true"
       >

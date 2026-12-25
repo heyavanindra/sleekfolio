@@ -16,9 +16,15 @@ export type CraftItem = {
 
 const DEPTH_TABS_SOURCE = `"use client";
 
+import { useLiquidGlass } from "@vepando/liquid-glass-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { KeyboardEvent } from "react";
-import { useCallback, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 export type DepthTabItem<T extends string = string> = {
   id: T;
@@ -44,8 +50,33 @@ export function DepthTabs<T extends string = string>({
   className = "",
 }: DepthTabsProps<T>) {
   const [hoveredTab, setHoveredTab] = useState<T | null>(null);
+  const [isLowEnd, setIsLowEnd] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowCores =
+      typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 4;
+    if (conn?.saveData || (coarse && lowCores)) {
+      setIsLowEnd(true);
+    }
+  }, []);
+
+  const useGlass = !isLowEnd;
+
+  const glass = useLiquidGlass({
+    variant: useGlass ? "clear" : "identity",
+    radius: 999,
+    blur: 4,
+    tint: "rgba(24, 23, 22, 0.36)",
+    specular: 0.2,
+    dispersion: 0,
+  });
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -66,12 +97,12 @@ export function DepthTabs<T extends string = string>({
     [onValueChange, tabs],
   );
 
-  return (
+  const tablist = (
     <div
       role="tablist"
       aria-label={ariaLabel}
-      onMouseLeave={() => setHoveredTab(null)}
-      className={\`inline-flex max-w-full shrink-0 items-center gap-0.5 overflow-x-auto rounded-full border border-white/[0.07] bg-[#0a0909] p-[3px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(0,0,0,0.9),0_1px_0_0_rgba(255,255,255,0.05)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden \${className}\`}
+      onPointerLeave={() => setHoveredTab(null)}
+      className="flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {tabs.map((tab, index) => {
         const isActive = value === tab.id;
@@ -90,11 +121,15 @@ export function DepthTabs<T extends string = string>({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onValueChange(tab.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            onMouseEnter={() => setHoveredTab(tab.id)}
-            className={\`relative isolate inline-flex h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13.5px] font-medium tracking-[-0.01em] select-none outline-none transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-white/30 \${
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") {
+                setHoveredTab(tab.id);
+              }
+            }}
+            className={\`relative isolate inline-flex h-8 shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13.5px] font-medium tracking-[-0.01em] select-none outline-none transition-[color,transform] duration-150 motion-safe:active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/30 \${
               isActive
-                ? "text-[#f3f2f0]"
-                : "text-[#8c8b89] hover:text-[#d4d3d0]"
+                ? "text-[#f5f4f2]"
+                : "text-[#9b9a98] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#e5e4e2]"
             }\`}
           >
             {isActive && (
@@ -102,11 +137,11 @@ export function DepthTabs<T extends string = string>({
                 layoutId={
                   shouldReduceMotion ? undefined : \`\${layoutIdPrefix}-pill\`
                 }
-                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-[#2b2a28] to-[#1d1c1b] shadow-[0_2px_6px_rgba(0,0,0,0.65),0_1px_2px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.09),inset_0_1px_0_0_rgba(255,255,255,0.16),inset_0_-1px_0_0_rgba(0,0,0,0.35)]"
+                className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-white/[0.15] via-white/[0.09] to-white/[0.06] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.26),inset_0_-1px_0_0_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.11)]"
                 transition={
                   shouldReduceMotion
                     ? { duration: 0.12 }
-                    : { type: "spring", duration: 0.28, bounce: 0 }
+                    : { type: "spring", duration: 0.3, bounce: 0 }
                 }
                 aria-hidden="true"
               />
@@ -119,11 +154,15 @@ export function DepthTabs<T extends string = string>({
                       ? undefined
                       : \`\${layoutIdPrefix}-hover-pill\`
                   }
-                  className="absolute inset-0 -z-10 rounded-full bg-white/[0.04]"
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ type: "spring", duration: 0.2, bounce: 0 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0.1 }
+                      : { type: "spring", duration: 0.22, bounce: 0 }
+                  }
                   aria-hidden="true"
                 />
               )}
@@ -131,8 +170,8 @@ export function DepthTabs<T extends string = string>({
             <span className="relative z-10">{tab.label}</span>
             {hasCount && (
               <span
-                className={\`relative z-10 text-[11px] tabular-nums \${
-                  isActive ? "text-white/55" : "text-white/35"
+                className={\`relative z-10 text-[11px] tabular-nums transition-colors duration-150 \${
+                  isActive ? "text-white/60" : "text-white/40"
                 }\`}
               >
                 {tab.count}
@@ -141,6 +180,21 @@ export function DepthTabs<T extends string = string>({
           </button>
         );
       })}
+    </div>
+  );
+
+  return (
+    <div
+      ref={useGlass ? glass.ref : undefined}
+      data-theme="dark"
+      style={useGlass ? glass.rootProps.style : undefined}
+      className={\`relative inline-grid max-w-full shrink-0 grid-cols-[minmax(0,1fr)] rounded-full align-top \${
+        useGlass
+          ? glass.rootProps.className
+          : "bg-[#141312]/80 ring-1 ring-inset ring-white/[0.08] backdrop-blur-md"
+      } \${className}\`}
+    >
+      {useGlass ? glass.wrap(tablist) : tablist}
     </div>
   );
 }`;
@@ -178,10 +232,10 @@ export const craftsData: CraftItem[] = [
     number: "01",
     title: "Depth Tabs",
     description:
-      "Recessed groove segmented control with a top-lit tactile sliding pill and full keyboard navigation.",
-    dependencies: ["motion"],
-    installCommand: "npm install motion",
-    tags: ["motion/react", "Tailwind CSS", "WAI-ARIA"],
+      "Liquid Glass segmented control with a luminous inset sliding pill, pointer-aware hover state, and full keyboard navigation.",
+    dependencies: ["motion", "@vepando/liquid-glass-react"],
+    installCommand: "npm install motion @vepando/liquid-glass-react",
+    tags: ["Liquid Glass", "motion/react", "Tailwind CSS", "WAI-ARIA"],
     files: [
       {
         filename: "depth-tabs.tsx",
