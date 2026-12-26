@@ -36,17 +36,20 @@ export const experienceConfig = {
       ],
       highlights: [
         {
-          text: "Reduced real-time response latency by 40%+ by introducing Redis caching and Bull Queue for asynchronous processing.",
-          emphasize: "40%+",
+          text: "Optimized React Native rendering, navigation, and animation lifecycles, achieving a 52% reduction in screen loading time on low-end Android devices in benchmark testing.",
+          emphasize: "52% reduction in screen loading time",
         },
         {
-          text: "Built and shipped production-ready full-stack features using React, Next.js, Node.js, and PostgreSQL.",
+          text: "Contributed to a payment reconciliation system leveraging PostgreSQL transactional outbox, BullMQ, and idempotent event processing to ensure reliable payment processing and duplicate-capture recovery.",
+          emphasize: "payment reconciliation system",
         },
         {
-          text: "Implemented stale-while-revalidate caching strategies to reduce redundant API requests and improve application responsiveness.",
+          text: "Developed an event photo processing pipeline integrating AWS Lambda, DynamoDB, and backend services to automate AI-powered face recognition and event gallery management.",
+          emphasize: "event photo processing pipeline",
         },
         {
-          text: "Collaborated closely with product and engineering teams to deliver features from development to production.",
+          text: "Engineered a real-time messaging layer in React Native (Expo), reconciling asynchronous WebSocket events with optimistic client state to maintain responsive and consistent conversations across direct and group chats.",
+          emphasize: "real-time messaging layer",
         },
       ],
     },
