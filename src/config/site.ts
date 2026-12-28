@@ -11,7 +11,8 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/avanindra-tewari/",
   },
   resume: {
-    href: "/resume.pdf",
+    href: "/resume",
+    pdfHref: "/resume.pdf",
     label: "Resume",
   },
 };

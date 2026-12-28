@@ -32,6 +32,10 @@ const navItems = [
     href: "/archive",
   },
   {
+    label: "Resume",
+    href: "/resume",
+  },
+  {
     label: "Contact",
     href: "/contact",
   },
@@ -320,8 +324,8 @@ export function SiteNav() {
 
   return (
     <>
-      <div className="h-6" aria-hidden="true" />
-      <header className="pointer-events-none sticky top-6 z-40 w-full pb-2 md:pb-3">
+      <div className="h-6 print:hidden" aria-hidden="true" />
+      <header className="pointer-events-none sticky top-6 z-40 w-full pb-2 md:pb-3 print:hidden">
         <Container>
           <div
             ref={navContainerRef}
