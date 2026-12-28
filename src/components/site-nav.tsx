@@ -32,10 +32,6 @@ const navItems = [
     href: "/archive",
   },
   {
-    label: "Resume",
-    href: "/resume",
-  },
-  {
     label: "Contact",
     href: "/contact",
   },
