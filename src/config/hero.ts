@@ -3,9 +3,9 @@ import { siteConfig } from "./site";
 export const heroConfig = {
   name: siteConfig.name,
   roles: [
-    "Software engineer",
-    "Full-stack developer",
-    "Backend developer",
+    "Software Engineer",
+    "Full-Stack Developer",
+    "Backend Developer",
   ] as const,
   description:
     "I spend most of my time around code: building full-stack products, improving backend systems, trying new AI tools, and studying what makes interfaces feel considered. I like the backend stuff that keeps software reliable, but I also care a lot about the tiny frontend details that make it feel easy to use.",
